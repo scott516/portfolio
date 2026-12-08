@@ -30,7 +30,7 @@ const OUT = join(ROOT, "versions", "editorial");
 // Copy that only the editorial design uses. The two "about" statements are the bio
 // from data/site.mjs, split into two sentences and put in the first person.
 const copy = {
-  status: "Open to senior roles",
+  location: "London",
   about:
     "Hey, I'm Lucia Scott, a product designer with 5+ years owning complex B2C " +
     "products end-to-end across native mobile and web. Data-driven, AI-forward, " +
@@ -60,6 +60,14 @@ const nameOf = (cs) => short[cs.slug]?.name ?? cs.title.split(":")[0];
 const impactOf = (cs) => short[cs.slug]?.impact ?? cs.heroMetric.value;
 const ov = (cs, keys) => (cs.overview.find(([k]) => keys.includes(k)) || [])[1] || "";
 const nn = (i) => String(i + 1).padStart(2, "0");
+
+// The giant name, one span per word so smaller screens can stack them
+// ("Lucia" over "Scott") — see .nm in css/editorial.css.
+const bigName = () =>
+  site.name
+    .split(" ")
+    .map((w) => `<span class="nm">${esc(w)}</span>`)
+    .join(" ");
 
 /* ------------------------------------------------------------------ utils */
 const esc = (s = "") =>
@@ -140,8 +148,8 @@ function header(page) {
       <a class="kv__v" href="${home || "#top"}">${esc(site.role)}</a>
     </div>
     <div class="hd__col hd__col--wide">
-      <span class="kv__k">Status:</span>
-      <span class="kv__v">${esc(copy.status)}</span>
+      <span class="kv__k">Location:</span>
+      <span class="kv__v">${esc(copy.location)}</span>
     </div>
     <nav class="hd__col hd__col--wide" aria-label="Primary">
       <span class="kv__k">Navigation:</span>
@@ -159,7 +167,7 @@ function header(page) {
       ${menuRows}
     </nav>
     <div class="menu__meta">
-      ${kv("Status:", esc(copy.status))}
+      ${kv("Location:", esc(copy.location))}
       <div class="kv"><span class="kv__k">Theme:</span><span class="kv__v list" role="group" aria-label="Colour theme">${themeBtns}</span></div>
     </div>
   </div>`;
@@ -168,7 +176,7 @@ function header(page) {
 /* ------------------------------------------------------------- footer */
 function footer() {
   return `<footer class="ft">
-    <p class="ft__name" aria-hidden="true">${esc(site.name)}</p>
+    <p class="ft__name" aria-hidden="true">${bigName()}</p>
     <div class="ft__row">
       ${kv("Copyright:", `All Rights Reserved ©<span data-year>2026</span>`)}
       <div class="kv"><span class="kv__k">Fast Travel:</span><a class="kv__v" href="#top" data-top>Go Back to Top</a></div>
@@ -226,7 +234,7 @@ function renderHome() {
   <main id="main">
     <section class="hero" id="top" data-spy="index">
       ${tile(heroSlides, { cls: "hero__tile", cycle: true })}
-      <h1 class="hero__name">${esc(site.name)}</h1>
+      <h1 class="hero__name">${bigName()}</h1>
     </section>
 
     <section class="about" id="about" data-spy="about" aria-label="About">

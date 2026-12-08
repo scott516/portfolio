@@ -197,23 +197,30 @@ a.kv__v:hover { opacity: .7; }
 
 /* ==========================================================================
    Home — hero
+   Two rows: the tile, centred in the space between the header and the name,
+   then the name. The tile shrinks to fit its row, so the two never overlap
+   whatever the window's shape (wide and short, phone landscape, …).
    ========================================================================== */
 .hero {
+  --gap: max(16px, 4vh);
+  --tile-h: min(24.41vw, 39.1vh);   /* a 3:4 tile min(18.31vw, 29.33vh) wide */
   position: relative;
   height: 100vh; height: 100svh;
-  min-height: 560px;
+  min-height: 320px;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  row-gap: var(--gap);
+  /* clear the fixed header: its inset + two lines of label/value */
+  padding-top: calc(var(--top) + var(--fs-ui) * 2.32 + var(--gap));
   overflow: hidden;
 }
 .hero__tile {
-  position: absolute;
-  left: 50%; top: 50%;
-  width: min(18.31vw, 29.33vh);
-  min-width: 200px;
-  transform: translate(-50%, calc(-50% - 5.56vh));
+  align-self: center; justify-self: center;
+  height: min(100%, var(--tile-h));
+  width: auto;
 }
 .hero__name {
-  position: absolute;
-  left: var(--m); right: var(--m); bottom: -.075em;
+  margin: 0 var(--m) -.075em;
   font: var(--w-serif) var(--fs-name)/1 var(--serif);
   letter-spacing: -.04em;
   text-align: center;
@@ -424,7 +431,12 @@ a.kv__v:hover { opacity: .7; }
 }
 .cs-top__nav a { opacity: .7; transition: opacity .3s; }
 .cs-top__nav a:hover { opacity: 1; }
-.cs-top__media { grid-column: 11 / 16; }
+.cs-top__media {
+  grid-column: 11 / 16;
+  /* never taller than the screen below the header (short or landscape windows) */
+  width: min(100%, calc((100svh - max(16vh, 110px) - var(--m)) * .75));
+  justify-self: end;
+}
 
 .cs-intro { padding: 22vh var(--m) 18vh; }
 .cs-intro .kv { max-width: 40ch; margin: 0 auto 6vh; }
@@ -573,14 +585,50 @@ a.kv__v:hover { opacity: .7; }
    Tablet
    ========================================================================== */
 @media (max-width: 1100px) {
+  /* header + footer rows: four columns sized to their content and spread
+     edge to edge, so nothing wraps on a narrow grid column */
+  .hd, .ft__row { grid-template-columns: repeat(4, auto); justify-content: space-between; }
+  .hd__col:nth-child(n), .ft__row > :nth-child(n) { grid-column: auto; }
+
   .wl { grid-column: 1 / -1; }
   .work__preview { display: none; }
-  .impact__grid { grid-template-columns: 1fr; }
-  .cs-top__text { grid-column: 1 / 10; }
-  .cs-top__media { grid-column: 11 / 16; }
   .cs-sec__body { grid-column: 5 / 16; }
   .cs-subs { grid-template-columns: 1fr; }
   .cs-list { max-width: none; }
+}
+
+/* ==========================================================================
+   Phones and portrait tablets — the name stacks ("Lucia" over "Scott") and
+   fills the width; case-study tops stack the tile above the title
+   ========================================================================== */
+@media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) {
+  .nm { display: block; }
+  .hero__name, .ft__name {
+    /* the wider word ("Lucia") is ~2.2em: fill the width between margins,
+       but leave at least ~40% of the screen height for everything else */
+    font-size: min((100vw - 2 * var(--m)) / 2.24, 30vh);
+    line-height: .88;
+  }
+  .hero { --tile-h: 70.76vw; }       /* up to a 53vw-wide tile, room permitting */
+  .hero__name { margin-bottom: -.1em; }
+
+  .ft {
+    height: auto;
+    min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column; justify-content: space-between;
+    row-gap: 12vh;
+    padding: 14vh var(--m) 0;
+  }
+  .ft__row { position: static; order: -1; }
+  .ft__name { position: static; transform: none; margin-bottom: -.1em; }
+
+  .cs-top {
+    display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: stretch;
+    row-gap: 5vh;
+    padding-top: max(14vh, 90px);
+  }
+  /* tile as large as fits while the title still shows on the first screen */
+  .cs-top__media { width: clamp(180px, (100svh - 28rem) * .75, min(72vw, 400px)); align-self: center; }
 }
 
 /* ==========================================================================
@@ -604,9 +652,6 @@ a.kv__v:hover { opacity: .7; }
   .hd__col--wide { display: none; }
   .hd__menu { display: block; }
 
-  .hero__tile { width: 53.07vw; transform: translate(-50%, calc(-50% - 4vh)); }
-  .hero__name { bottom: -.05em; }
-
   .statement, .statement--s, .statement--m { max-width: none; line-height: 1.18; letter-spacing: -.03em; }
 
   .work { display: block; padding-top: 12vh; }
@@ -623,19 +668,14 @@ a.kv__v:hover { opacity: .7; }
   .wl__a { opacity: 1; }
 
   .impact { padding-top: 14vh; }
+  .impact__grid { grid-template-columns: 1fr; }
   .quote { padding: 12vh var(--m) 16vh; }
 
   .contact { min-height: 0; padding: 18vh var(--m); }
   .contact__card { width: 100%; row-gap: 6vh; padding: 7vh 6vw; }
 
-  .ft__name { top: auto; bottom: 0; transform: none; line-height: 1; }
-  .ft__row {
-    top: 14vh; bottom: auto;
-    display: flex; flex-direction: column; row-gap: 3.2vh;
-  }
+  .ft__row { display: flex; flex-direction: column; row-gap: 3.2vh; }
 
-  .cs-top { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: stretch; row-gap: 5vh; padding-top: 14vh; }
-  .cs-top__media { width: 72vw; align-self: center; }
   .cs-intro { padding: 14vh var(--m) 12vh; }
   .cs-metric { padding-bottom: 12vh; }
   .cs-metric__num { font-size: min(22vw, 30vh); }

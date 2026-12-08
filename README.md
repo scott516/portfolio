@@ -61,6 +61,10 @@ node build-editorial.mjs   # writes versions/editorial/index.html + work/<slug>.
   `#787878`; a light/dark mode switch (remembered per visitor); a fixed
   four-column header of grey label / bold value pairs; a giant serif name;
   a centred serif statement; a numbered work index with a hover preview.
+- **Responsive:** on phones and portrait tablets the giant name stacks
+  ("Lucia" over "Scott") and fills the width; the hero tile always sizes to
+  the space left between the header and the name, so the two never overlap
+  on wide, short or landscape screens.
 - **Grid:** 15 columns in vw units (1.39vw margins and gutters).
 - **Type:** Newsreader (light, optical sizes) for display and Inter Tight for
   UI — both SIL OFL and self-hosted in `versions/editorial/fonts/`. They are
@@ -69,7 +73,7 @@ node build-editorial.mjs   # writes versions/editorial/index.html + work/<slug>.
   `"PP Neue Montreal"` and the font stacks in
   `versions/editorial/css/editorial.css` will use them first.
 - **Files:** `build-editorial.mjs` (templates + editorial-only copy such as
-  the status line, about statement, contact blurb and short work-index
+  the header location, about statement, contact blurb and short work-index
   labels), `versions/editorial/css/editorial.css`,
   `versions/editorial/css/mockups.css` (the phone mockup styles, copied from
   `css/styles.css`), `versions/editorial/js/editorial.js` (theme, line
