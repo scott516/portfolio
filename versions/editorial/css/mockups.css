@@ -159,3 +159,32 @@
 .scr__dealmeta { display:flex; justify-content:space-between; align-items:center; margin-top:5px; font-size:7px; color:#6a6f77; }
 .scr__dealmeta .timer { font-weight:800; color:#c2410c; }
 
+
+/* --- Editorial-only addition: placeholder home screen for "Personalised
+   Home" (homeScreen() in build-editorial.mjs) ----------------------------- */
+.scr--home { background: #f4f6f7; }
+.hm__head { padding: 4px 10px 2px; font-weight: 800; font-size: 11px; letter-spacing: -.01em; }
+.hm__brands { display: flex; gap: 6px; padding: 5px 10px 2px; }
+.hm__brand { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 6px; font-weight: 700; }
+.hm__brand i {
+  width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: #fff; font-style: normal; font-weight: 800; font-size: 9px;
+}
+.hm__deal { margin: 7px 10px 4px; border-radius: 8px; background: #fff; overflow: hidden; box-shadow: 0 6px 14px -8px rgba(0,0,0,.25); }
+.hm__img { height: 66px; position: relative; }
+.hm__img .chip { position: absolute; left: 6px; top: 6px; }
+.hm__body { padding: 6px 8px 7px; display: flex; flex-direction: column; gap: 2px; }
+.hm__body b { font-size: 8.5px; font-weight: 800; }
+.hm__body span { font-size: 6.5px; color: #667085; }
+.hm__lbl { padding: 5px 10px 0; font-weight: 800; font-size: 8px; }
+.hm__chips { display: flex; flex-wrap: wrap; gap: 4px; padding: 5px 10px; }
+.hm__chips span { background: #fff; border: 1px solid #e4e7ec; border-radius: 10px; padding: 3px 6px; font-size: 6.5px; font-weight: 600; }
+.hm__nav {
+  margin-top: auto;
+  display: flex; justify-content: space-around;
+  padding: 7px 6px 11px;
+  background: #fff; border-top: 1px solid #eef0f2;
+  font-size: 6px; font-weight: 700; color: #98a2b3;
+}
+.hm__nav .on { color: #101828; }

@@ -65,6 +65,20 @@ node build-editorial.mjs   # writes versions/editorial/index.html + work/<slug>.
   ("Lucia" over "Scott") and fills the width; the hero tile always sizes to
   the space left between the header and the name, so the two never overlap
   on wide, short or landscape screens.
+- **Selected work:** four large rounded modules, two per row (one column on
+  phones), each with a two-line heading and a media panel. Listed in
+  `featured` at the top of `build-editorial.mjs`.
+- **Other work:** a sideways-scrolling carousel of smaller rounded images
+  after the impact figures, listed in `otherWork`.
+- **Images and videos:** put files in `versions/editorial/media/`, then point
+  a module at one (`media: "media/onboarding.mp4"`, optional `poster`) or
+  add a carousel slide (`{ image: "media/shot.jpg", alt: "…" }`) and rebuild.
+  Videos play muted on a loop while on screen. Until a file is added (or if
+  a name is mistyped — the build warns) the phone mockups are shown.
+- **Case studies:** "Push Opt-in Onboarding" is folded into "Onboarding
+  Personalisation" as its first phase (old links redirect), so this design
+  has nine case-study pages. Only the editorial pages change — `data/site.mjs`
+  and the original site keep all ten.
 - **Grid:** 15 columns in vw units (1.39vw margins and gutters).
 - **Type:** Newsreader (light, optical sizes) for display and Inter Tight for
   UI — both SIL OFL and self-hosted in `versions/editorial/fonts/`. They are

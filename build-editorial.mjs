@@ -18,6 +18,7 @@
 // Pure Node, no dependencies.
 // ---------------------------------------------------------------------------
 import { writeFile, mkdir, copyFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { site, caseStudies } from "./data/site.mjs";
@@ -44,7 +45,7 @@ const copy = {
 // Short labels for the work index. Any case study missing here falls back to
 // the part of its title before the colon, and its hero metric.
 const short = {
-  "onboarding-personalisation": { name: "Onboarding Personalisation", impact: "+38% push opt-ins" },
+  "onboarding-personalisation": { name: "Onboarding Personalisation", impact: "+117% YoY push opt-ins" },
   "product-deals": { name: "Product Deals", impact: "0→1 deal surface" },
   "merchant-offer-redesign": { name: "Merchant & Offer Redesign", impact: "+14.2% YoY revenue" },
   "profile-completion": { name: "Profile Completion", impact: "+447% completions" },
@@ -55,6 +56,106 @@ const short = {
   "design-systems-nebula-gamora": { name: "Nebula & Gamora", impact: "2 design systems" },
   biind: { name: "Biind", impact: "0→1 music platform" },
 };
+
+/* ------------------------------------------------------- featured work */
+// The large modules on the homepage, two per row.
+//   slug     the case study the module opens (leave it out for a project
+//            that has no page yet)
+//   name     first line of the heading (bold sans)
+//   title    second line (serif)
+//   media    an image or video in versions/editorial/media/, e.g.
+//            "media/onboarding.mp4" or "media/merchant.jpg"; fills the panel
+//            (cropped to fit). Leave it out to show the phone mockups.
+//   poster   optional still frame for a video
+//   mockups  [screen, variant] phones drawn while there is no media
+const featured = [
+  {
+    slug: "onboarding-personalisation",
+    name: "Onboarding Personalisation",
+    title: "Onboarding that earns every screen",
+    mockups: [["onboarding", "a"], ["favourites", "a"]],
+  },
+  {
+    slug: "merchant-offer-redesign",
+    name: "Merchant & Offer Redesign",
+    title: "Compounding growth by design",
+    mockups: [["offer", "a"], ["offer", "b"]],
+  },
+  {
+    slug: "profile-completion",
+    name: "Profile Completion",
+    title: "Transforming customer data capture",
+    mockups: [["profile", "a"], ["profile", "b"]],
+  },
+  {
+    name: "Personalised Home",
+    title: "Case study coming soon",
+    status: "In progress",
+    mockups: [["home", "a"], ["home", "b"]],
+  },
+];
+
+/* ---------------------------------------------------------- other work */
+// The image carousel after the impact figures. Each slide is either
+//   { image: "media/<file>", alt: "What it shows", href: "optional link" }
+// or, until you add images, { slug } — that case study's phone mockup,
+// linking to its page.
+const otherWork = [
+  { slug: "product-deals" },
+  { slug: "stories" },
+  { slug: "loyalty-rewards" },
+  { slug: "app-strategy-facilitation" },
+  { slug: "design-systems-nebula-gamora" },
+  { slug: "biind" },
+];
+
+/* ------------------------------------------- case studies (editorial) */
+// This design folds "Push Opt-in Onboarding" into "Onboarding
+// Personalisation" as its first phase, and lists the featured projects
+// first. Only the editorial pages change: data/site.mjs, and the original
+// site built from it, keep all ten case studies as they are.
+const bySlug = Object.fromEntries(caseStudies.map((cs) => [cs.slug, cs]));
+const MERGED = { "push-optins-onboarding": "onboarding-personalisation" };
+
+function mergeOnboarding(base, push) {
+  const [pProblem, pProcess, pOutcome] = push.sections;
+  const phase = (n, sec, title = sec.title) => ({ ...sec, title: `Phase ${n}: ${title}` });
+  return {
+    ...base,
+    title: "Rebuilding app onboarding in two phases: +117% YoY push opt-ins, then a personalised flow",
+    subtitle: "First removing a screen, then rebuilding the whole flow around personalisation",
+    summary:
+      "Two rounds of work on the app's first-run experience. First, a data-driven iteration that lifted " +
+      "push notification opt-ins by 15% overall and 117% year-on-year, by questioning assumptions and " +
+      "removing a screen that was creating drop-off. Then a" +
+      base.summary.slice(1), // "A ground-up redesign…" → "…Then a ground-up redesign…"
+    heroMetric: { value: push.heroMetric.value, label: `${push.heroMetric.label} (phase 1)` },
+    overview: [
+      ["Initiative", "App onboarding — push opt-in optimisation, then a personalised rebuild"],
+      ["Partners", "CRM team; Alex Dernie + the Installables squad (engineering, QA, data)"],
+      ["Surfaces", "App — iOS & Android, and web"],
+      ["Timeline", "Phase 1: Jul–Nov 2025 · Phase 2: launched May 2026, iterated Jul–Sep 2026"],
+      ["Role", "Product Design"],
+    ],
+    sections: [
+      phase(1, pProblem),
+      { ...phase(1, pProcess, "Process & outcome"), table: pOutcome.table, bullets: pOutcome.bullets },
+      ...base.sections.map((sec) => phase(2, sec)),
+    ],
+    // push.reflections[1] ("…removing a screen…") is left out: the first
+    // reflection here already makes that point.
+    reflections: [...base.reflections, push.reflections[0], push.reflections[2]],
+  };
+}
+
+const featuredSlugs = featured.map((f) => f.slug).filter(Boolean);
+const cases = [
+  ...featuredSlugs.map((slug) => bySlug[slug]),
+  ...caseStudies.filter((cs) => !featuredSlugs.includes(cs.slug) && !MERGED[cs.slug]),
+].map((cs) =>
+  cs.slug === "onboarding-personalisation" ? mergeOnboarding(cs, bySlug["push-optins-onboarding"]) : cs
+);
+const caseBySlug = Object.fromEntries(cases.map((cs) => [cs.slug, cs]));
 
 const nameOf = (cs) => short[cs.slug]?.name ?? cs.title.split(":")[0];
 const impactOf = (cs) => short[cs.slug]?.impact ?? cs.heroMetric.value;
@@ -82,8 +183,37 @@ const arrowNE = `<svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d
 const kv = (k, v, cls = "") =>
   `<div class="kv ${cls}"><span class="kv__k">${k}</span><span class="kv__v">${v}</span></div>`;
 
+// A placeholder home screen for "Personalised Home" (the original site's
+// phoneScreen() has no home screen). Styles: .scr--home in css/mockups.css.
+function homeScreen(v = "a") {
+  const d =
+    v === "a"
+      ? {
+          brands: [["ASOS", "#111"], ["Nike", "#e4572e"], ["Boots", "#0b4f9c"], ["Argos", "#d0021b"]],
+          deal: "20% off sitewide", merch: "Nike · VIP exclusive",
+          grad: "linear-gradient(135deg,#ff9a4d,#e4572e)",
+          label: "Because you like Beauty", chips: ["Boots", "Superdrug", "Lookfantastic", "Sephora"],
+        }
+      : {
+          brands: [["Currys", "#4c1d95"], ["Argos", "#d0021b"], ["Boots", "#0b4f9c"], ["ASOS", "#111"]],
+          deal: "Up to 50% off tech", merch: "Currys · Ends Sunday",
+          grad: "linear-gradient(135deg,#1f2937,#4b5563)",
+          label: "Trending for you", chips: ["Food", "Travel", "Fashion", "Tech"],
+        };
+  return `<div class="scr scr--home">
+        <div class="scr__status"><span>9:41</span><span class="dots">••• 5G ▮</span></div>
+        <div class="hm__head">For you</div>
+        <div class="hm__brands">${d.brands.map(([n, c]) => `<span class="hm__brand"><i style="background:${c}">${n[0]}</i>${n}</span>`).join("")}</div>
+        <div class="hm__deal"><div class="hm__img" style="background:${d.grad}"><span class="chip chip--rw">FOR YOU</span></div><div class="hm__body"><b>${d.deal}</b><span>${d.merch}</span></div></div>
+        <div class="hm__lbl">${d.label}</div>
+        <div class="hm__chips">${d.chips.map((c) => `<span>${c}</span>`).join("")}</div>
+        <div class="hm__nav"><span class="on">Home</span><span>Search</span><span>Saved</span><span>VIP</span></div>
+      </div>`;
+}
+const screen = (type, v) => (type === "home" ? homeScreen(v) : phoneScreen(type, v));
+
 const phone = (type, v) =>
-  `<div class="phone"><span class="phone__notch"></span><div class="phone__screen">${phoneScreen(type, v)}</div></div>`;
+  `<div class="phone"><span class="phone__notch"></span><div class="phone__screen">${screen(type, v)}</div></div>`;
 
 // A 3:4 tile holding a fixed-size 360×480 stage; js/editorial.js scales the stage to
 // the tile's width, so the phone screens stay crisp at any size.
@@ -186,32 +316,67 @@ function footer() {
   </footer>`;
 }
 
+/* ------------------------------------------------- featured work modules */
+const isVideo = (f) => /\.(mp4|webm|mov|m4v)$/i.test(f);
+
+// The file a module or slide points at, if it exists — otherwise null and a
+// warning, so a typo falls back to the mockups instead of a broken image.
+function mediaFile(path, what) {
+  if (!path) return null;
+  if (existsSync(join(OUT, path))) return path;
+  console.warn(`  ! ${what}: ${path} not found in versions/editorial/ — showing the mockups instead.`);
+  return null;
+}
+
+function moduleMedia(f) {
+  const file = mediaFile(f.media, f.name);
+  if (file) {
+    return isVideo(file)
+      ? `<video class="media" src="${file}"${f.poster ? ` poster="${f.poster}"` : ""} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>`
+      : `<img class="media" src="${file}" alt="" loading="lazy" decoding="async">`;
+  }
+  const phones = f.mockups.map(([type, v]) => phone(type, v)).join("");
+  return `<div class="stage stage--wide"><div class="stage__slide stage__slide--duo is-on">${phones}</div></div>`;
+}
+
+function renderModule(f) {
+  const cs = f.slug && caseBySlug[f.slug];
+  const meta = cs
+    ? `${kv("Impact:", esc(impactOf(cs)))}${kv("Surface:", esc(ov(cs, ["Surface", "Surfaces", "Platform"])))}`
+    : kv("Status:", esc(f.status || "Coming soon"));
+  const inner = `
+          <div class="card__text">
+            <h3 class="card__h"><span class="card__name">${esc(f.name)}</span> <span class="card__title">${esc(f.title)}</span></h3>
+            ${cs ? `<span class="card__go">${arrowNE}</span>` : ""}
+          </div>
+          <div class="card__meta">${meta}</div>
+          <div class="card__media" data-fit="cover"><div class="card__zoom">${moduleMedia(f)}</div></div>
+        `;
+  return cs
+    ? `<a class="card" href="work/${cs.slug}.html" data-reveal>${inner}</a>`
+    : `<div class="card card--soon" data-reveal>${inner}</div>`;
+}
+
+/* ------------------------------------------------------ other-work slides */
+function renderSlide(sl) {
+  if (sl.image) {
+    const file = mediaFile(sl.image, sl.alt || "carousel image");
+    if (file) {
+      const img = `<img src="${file}" alt="${esc(sl.alt || "")}" loading="lazy" decoding="async">`;
+      return `<li class="ow__slide">${sl.href ? `<a class="ow__frame" href="${esc(sl.href)}">${img}</a>` : `<div class="ow__frame">${img}</div>`}</li>`;
+    }
+    if (!sl.slug) return "";
+  }
+  const cs = caseBySlug[sl.slug];
+  if (!cs) throw new Error(`otherWork: no case study "${sl.slug}"`);
+  return `<li class="ow__slide"><a class="ow__frame" href="work/${cs.slug}.html" aria-label="${esc(nameOf(cs))} — case study">${tile(slideSingle(cs, 0))}</a></li>`;
+}
+
 /* --------------------------------------------------------------- homepage */
 function renderHome() {
-  const heroSlides = caseStudies.map(slideSingle).join("");
-
-  const rows = caseStudies
-    .map(
-      (cs, i) => `<li class="wl__row${i === 0 ? " is-on" : ""}" data-i="${i}" data-reveal>
-          <a class="wl__a" href="work/${cs.slug}.html">
-            <span class="wl__n">${nn(i)}</span>
-            <span class="wl__t">${esc(nameOf(cs))}</span>
-            <span class="wl__m">${esc(impactOf(cs))}</span>
-            <span class="wl__i">${arrowNE}</span>
-          </a>
-        </li>`
-    )
-    .join("\n        ");
-
-  const previewSlides = caseStudies.map((cs, i) => slidePair(cs, i, i === 0)).join("");
-  const captions = caseStudies
-    .map(
-      (cs, i) => `<div class="work__cap${i === 0 ? " is-on" : ""}" data-i="${i}">
-            ${kv("Surface:", esc(ov(cs, ["Surface", "Surfaces", "Platform", "Formats", "Systems"])))}
-            ${kv("Role:", esc(ov(cs, ["Role"])))}
-          </div>`
-    )
-    .join("\n          ");
+  const heroSlides = cases.map(slideSingle).join("");
+  const modules = featured.map(renderModule).join("\n        ");
+  const slides = otherWork.map(renderSlide).filter(Boolean).join("\n        ");
 
   const stats = site.stats
     .map(
@@ -241,16 +406,10 @@ function renderHome() {
       <p class="statement" data-lines>${esc(copy.about)}</p>
     </section>
 
-    <section class="work" id="work" data-spy="work" aria-labelledby="work-h">
-      <h2 class="work__head kv" id="work-h"><span class="kv__k">Selected Work:</span><span class="kv__v">${caseStudies.length} Case Studies</span></h2>
-      <ol class="wl">
-        ${rows}
-      </ol>
-      <div class="work__preview" aria-hidden="true">
-        ${tile(previewSlides, { cls: "work__tile" })}
-        <div class="work__caps">
-          ${captions}
-        </div>
+    <section class="fw" id="work" data-spy="work" aria-labelledby="work-h">
+      <h2 class="fw__head kv" id="work-h"><span class="kv__k">Selected Work:</span><span class="kv__v">${featured.length} Featured Projects</span></h2>
+      <div class="fw__grid">
+        ${modules}
       </div>
     </section>
 
@@ -259,6 +418,16 @@ function renderHome() {
       <div class="impact__grid">
         ${stats}
       </div>
+    </section>
+
+    <section class="ow" data-spy="work" aria-labelledby="ow-h" data-carousel>
+      <div class="ow__bar">
+        <h2 class="kv" id="ow-h"><span class="kv__k">Other Work:</span><span class="kv__v">More Projects</span></h2>
+        <div class="ow__nav kv"><span class="kv__k">Browse:</span><span class="kv__v list"><button type="button" data-dir="-1" aria-label="Previous projects">Previous</button><button type="button" data-dir="1" aria-label="Next projects">Next</button></span></div>
+      </div>
+      <ul class="ow__track" tabindex="0" aria-label="Other work, scrolls sideways">
+        ${slides}
+      </ul>
     </section>
 
     <section class="quote" data-spy="about" aria-label="Testimonial">
@@ -291,30 +460,37 @@ function renderHome() {
 /* ---------------------------------------------------------- case study page */
 const isFigure = (s) => s.length <= 10 && /^[+\-−£0-9]/.test(s);
 
+// A section's parts render in the order they are written in the data
+// (e.g. an outcome table before or after its bullets).
 function renderSection(sec, i) {
-  let body = "";
-  if (sec.paras) body += sec.paras.map((p) => `<p class="cs-lead">${esc(p)}</p>`).join("");
-  if (sec.subsections)
-    body += `<div class="cs-subs">${sec.subsections
-      .map(
-        (s, j) => `<div class="cs-sub" data-reveal><h3 class="cs-sub__h"><span class="cs-sub__n">${i + 1}.${j + 1}</span>${esc(s.h)}</h3><p class="cs-sub__p">${esc(s.p)}</p></div>`
-      )
-      .join("")}</div>`;
-  if (sec.bullets) body += `<ul class="cs-list">${sec.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`;
-  if (sec.table) {
-    const last = sec.table.head.length - 1;
-    body += `<div class="cs-table-wrap"><table class="cs-table"><thead><tr>${sec.table.head
-      .map((h) => `<th scope="col">${esc(h)}</th>`)
-      .join("")}</tr></thead><tbody>${sec.table.rows
-      .map(
-        (r) =>
-          `<tr>${r
-            .map((c, k) => `<td${k === last && isFigure(c) ? ' class="is-fig"' : ""}>${esc(c)}</td>`)
-            .join("")}</tr>`
-      )
-      .join("")}</tbody></table></div>`;
-  }
-  if (sec.closer) body += `<p class="cs-closer">${esc(sec.closer)}</p>`;
+  const parts = {
+    paras: () => sec.paras.map((p) => `<p class="cs-lead">${esc(p)}</p>`).join(""),
+    subsections: () =>
+      `<div class="cs-subs">${sec.subsections
+        .map(
+          (s, j) => `<div class="cs-sub" data-reveal><h3 class="cs-sub__h"><span class="cs-sub__n">${i + 1}.${j + 1}</span>${esc(s.h)}</h3><p class="cs-sub__p">${esc(s.p)}</p></div>`
+        )
+        .join("")}</div>`,
+    bullets: () => `<ul class="cs-list">${sec.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`,
+    table: () => {
+      const last = sec.table.head.length - 1;
+      return `<div class="cs-table-wrap"><table class="cs-table"><thead><tr>${sec.table.head
+        .map((h) => `<th scope="col">${esc(h)}</th>`)
+        .join("")}</tr></thead><tbody>${sec.table.rows
+        .map(
+          (r) =>
+            `<tr>${r
+              .map((c, k) => `<td${k === last && isFigure(c) ? ' class="is-fig"' : ""}>${esc(c)}</td>`)
+              .join("")}</tr>`
+        )
+        .join("")}</tbody></table></div>`;
+    },
+    closer: () => `<p class="cs-closer">${esc(sec.closer)}</p>`,
+  };
+  const body = Object.keys(sec)
+    .filter((k) => parts[k] && sec[k])
+    .map((k) => parts[k]())
+    .join("");
 
   return `<section class="cs-sec" aria-labelledby="sec-${i}">
       <div class="cs-sec__label kv"><span class="kv__k">${nn(i)}:</span><h2 class="kv__v" id="sec-${i}">${esc(sec.title)}</h2></div>
@@ -323,9 +499,9 @@ function renderSection(sec, i) {
 }
 
 function renderCase(cs, i) {
-  const total = caseStudies.length;
-  const prev = caseStudies[i - 1];
-  const next = caseStudies[(i + 1) % total];
+  const total = cases.length;
+  const prev = cases[i - 1];
+  const next = cases[(i + 1) % total];
   const sections = cs.sections.map(renderSection).join("\n    ");
   const reflIndex = cs.sections.length;
 
@@ -394,16 +570,42 @@ function renderCase(cs, i) {
 `;
 }
 
+function redirectPage(to) {
+  const cs = caseBySlug[to];
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>${esc(nameOf(cs))} — ${esc(site.name)}</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="${to}.html">
+  <meta http-equiv="refresh" content="0; url=${to}.html">
+</head>
+<body>
+  <p>This case study is now part of <a href="${to}.html">${esc(nameOf(cs))}</a>.</p>
+</body>
+</html>
+`;
+}
+
 /* -------------------------------------------------------------------- run */
 export async function buildEditorial() {
   await mkdir(join(OUT, "work"), { recursive: true });
   await mkdir(join(OUT, "assets"), { recursive: true });
+  await mkdir(join(OUT, "media"), { recursive: true }); // your images / videos (see `featured`)
   await copyFile(join(ROOT, "assets", "mark.png"), join(OUT, "assets", "mark.png"));
   await writeFile(join(OUT, "index.html"), renderHome(), "utf8");
-  for (let i = 0; i < caseStudies.length; i++) {
-    await writeFile(join(OUT, "work", `${caseStudies[i].slug}.html`), renderCase(caseStudies[i], i), "utf8");
+  for (let i = 0; i < cases.length; i++) {
+    await writeFile(join(OUT, "work", `${cases[i].slug}.html`), renderCase(cases[i], i), "utf8");
   }
-  console.log(`Built versions/editorial/: index.html + ${caseStudies.length} case study pages.`);
+  // Old links to a merged case study land on the page it was merged into.
+  for (const [from, to] of Object.entries(MERGED)) {
+    await writeFile(join(OUT, "work", `${from}.html`), redirectPage(to), "utf8");
+  }
+  console.log(
+    `Built versions/editorial/: index.html + ${cases.length} case study pages` +
+      ` (+ ${Object.keys(MERGED).length} redirect).`
+  );
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
