@@ -86,10 +86,11 @@ shared fonts are copied from `versions/editorial/` on every build, so edit
 them there; the card styles live only in `versions/editorial-visual/css/visual.css`.
 
 Its giant name is hand lettering, saved as SVGs in
-`versions/editorial-visual/assets/` (`name-lucia-scott.svg` for one line,
-`name-lucia.svg` + `name-scott.svg` for the stacked version at 760px and
-below). The build inlines them, so they take the text colour set in
-`css/visual.css` and span the page edge to edge. Swap the files to change it.
+`versions/editorial-visual/assets/`: `name-lucia.svg` fills the width at the
+bottom of the first screen and `name-scott.svg` sits under it, just below the
+fold (`name-lucia-scott.svg` is a one-line version, not used on the page). The
+build inlines them, so they take the text colour set in `css/visual.css`.
+Swap the files to change it.
 
 ## Choosing the homepage (swap any time)
 

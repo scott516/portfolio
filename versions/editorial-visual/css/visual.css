@@ -22,49 +22,49 @@
 }
 
 /* ==========================================================================
-   Hero — the name is hand lettering (assets/name-*.svg, inlined at build):
-   one line edge to edge, stacked one word per line at 760px and below
+   Hero — the name is hand lettering (assets/name-*.svg, inlined at build).
+   The first screen is the phone over "lucia", edge to edge at the bottom;
+   "scott", also edge to edge, sits straight under it, just below the fold.
    ========================================================================== */
 .vh {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
-.hero--poster .hero__tile { background: none; }   /* just the phone, no box */
-.hero__name--art {
-  bottom: var(--m);
-  color: #fe2121;   /* poster red */
-  line-height: 0;
-  white-space: normal;
+.hero--poster {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
 }
+.hero__screen {
+  height: 100vh; height: 100svh;
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+}
+/* the phone takes whatever height "lucia" leaves */
+.hero__stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: calc(var(--top) + 2.6em) 0 3vh; /* clear the header nav */
+  container-type: size;
+}
+.hero--poster .hero__tile {
+  width: min(max(200px, 18.31vw), 66cqh);
+  min-width: 0;
+  transform: translate(-50%, -50%);
+  background: none;   /* just the phone, no box */
+}
+.hero__art {
+  padding: 0 var(--m);
+  color: #fe2121;     /* poster red */
+  line-height: 0;
+}
+.hero__art--first { padding-bottom: var(--m); }
 .hero__art svg { display: block; width: 100%; height: auto; overflow: visible; }
-.hero__art--stack { display: none; }
 
 @media (max-width: 760px) {
-  .hero--poster {
-    display: flex;
-    flex-direction: column;
-  }
-  /* the phone takes whatever height the stacked name leaves */
-  .hero__stage {
-    position: relative;
-    flex: 1 1 auto;
-    min-height: 0;
-    margin: calc(var(--top) + 2.6em) 0 4vh; /* clear the header nav */
-    container-type: size;
-  }
-  .hero--poster .hero__tile {
-    width: min(53.07vw, 66cqh);
-    min-width: 0;
-    transform: translate(-50%, -50%);
-  }
-  .hero__name--art {
-    position: relative;
-    left: auto; right: auto; bottom: auto;
-    margin: 0 var(--m) var(--m);
-  }
-  .hero__art--line { display: none; }
-  .hero__art--stack { display: block; }
-  .hero__art--stack svg + svg { margin-top: 2.4vw; }
+  .hero--poster .hero__tile { width: min(53.07vw, 66cqh); }
 }
 
 :root {

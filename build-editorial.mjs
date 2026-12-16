@@ -30,8 +30,9 @@ const EDITORIAL = join(ROOT, "versions", "editorial");
 // home page's numbered work index for large visual case-study cards.
 //   editorial         → versions/editorial/        (numbered work index)
 //   editorial-visual  → versions/editorial-visual/ (visual cards + a hand-lettered
-//                       name, inlined from its assets/name-*.svg, that spans the page
-//                       and stacks on small screens; its css/js/fonts
+//                       name, inlined from its assets/name-*.svg: "lucia" edge to edge
+//                       at the bottom of the first screen, "scott" stacked under it
+//                       just below the fold; its css/js/fonts
 //                       are copied from versions/editorial/ on every build, except
 //                       css/visual.css and its two extra fonts, which live only there)
 const VARIANTS = [
@@ -250,8 +251,12 @@ function renderHome({ cards = false, poster = false, nameArt = null } = {}) {
   <main id="main">
     <section class="hero${poster ? " hero--poster" : ""}" id="top" data-spy="index">
       ${poster
-        ? `<div class="hero__stage">${tile(heroSlides, { cls: "hero__tile", cycle: true })}</div>
-      <h1 class="hero__name hero__name--art"><span class="vh">${esc(site.name)}</span><span class="hero__art hero__art--line" aria-hidden="true">${nameArt.line}</span><span class="hero__art hero__art--stack" aria-hidden="true">${nameArt.first}${nameArt.last}</span></h1>`
+        ? `<h1 class="vh">${esc(site.name)}</h1>
+      <div class="hero__screen">
+        <div class="hero__stage">${tile(heroSlides, { cls: "hero__tile", cycle: true })}</div>
+        <div class="hero__art hero__art--first" aria-hidden="true">${nameArt.first}</div>
+      </div>
+      <div class="hero__art hero__art--last" aria-hidden="true">${nameArt.last}</div>`
         : `${tile(heroSlides, { cls: "hero__tile", cycle: true })}
       <h1 class="hero__name">${esc(site.name)}</h1>`}
     </section>
@@ -428,9 +433,9 @@ export async function buildEditorial() {
         await copyFile(join(EDITORIAL, f), join(out, f));
       }
     }
-    // the hand-lettered name: one line, plus each word on its own for stacking
+    // the hand-lettered name, one word per line
     const nameArt = v.poster
-      ? Object.fromEntries(await Promise.all([["line", "lucia-scott"], ["first", "lucia"], ["last", "scott"]].map(
+      ? Object.fromEntries(await Promise.all([["first", "lucia"], ["last", "scott"]].map(
           async ([k, f]) => [k, (await readFile(join(out, "assets", `name-${f}.svg`), "utf8")).trim()
             .replace("<svg ", '<svg focusable="false" ')])))
       : null;
