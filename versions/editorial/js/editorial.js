@@ -13,8 +13,9 @@
 
   /* -------------------------------------------- scale tile stages to fit */
   var STAGE_W = 360;
-  function fit(tile) { tile.style.setProperty("--k", (tile.clientWidth / STAGE_W).toFixed(4)); }
-  var tiles = $$(".tile");
+  // a container can set its own stage width with data-stage-w (the visual cards use 720)
+  function fit(tile) { tile.style.setProperty("--k", (tile.clientWidth / (+tile.getAttribute("data-stage-w") || STAGE_W)).toFixed(4)); }
+  var tiles = $$(".tile, [data-stage-w]");
   tiles.forEach(fit);
   if ("ResizeObserver" in window) {
     var ro = new ResizeObserver(function (entries) { entries.forEach(function (e) { fit(e.target); }); });

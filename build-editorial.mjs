@@ -24,7 +24,18 @@ import { site, caseStudies } from "./data/site.mjs";
 import { phoneScreen } from "./build.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-const OUT = join(ROOT, "versions", "editorial");
+const EDITORIAL = join(ROOT, "versions", "editorial");
+
+// Designs this script writes. Both share every template below; "cards" swaps the
+// home page's numbered work index for large visual case-study cards.
+//   editorial         → versions/editorial/        (numbered work index)
+//   editorial-visual  → versions/editorial-visual/ (visual cards; its css/js/fonts
+//                       are copied from versions/editorial/ on every build, except
+//                       css/visual.css and its two extra fonts, which live only there)
+const VARIANTS = [
+  { dir: "editorial", cards: false },
+  { dir: "editorial-visual", cards: true },
+];
 
 /* ------------------------------------------------------ editorial copy */
 // Copy that only the editorial design uses. The two "about" statements are the bio
@@ -89,7 +100,7 @@ const slidePair = (cs, i, on) =>
   `<div class="stage__slide stage__slide--pair${on ? " is-on" : ""}" data-i="${i}">${phone(cs.mockup, "a")}${phone(cs.mockup, "b")}</div>`;
 
 /* --------------------------------------------------------------- <head> */
-function head({ title, description, base = "" }) {
+function head({ title, description, base = "", cards = false }) {
   return `<!doctype html>
 <html lang="en" data-theme="light">
 <head>
@@ -106,7 +117,10 @@ function head({ title, description, base = "" }) {
   <link rel="preload" href="${base}fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${base}fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${base}css/mockups.css">
-  <link rel="stylesheet" href="${base}css/editorial.css">
+  <link rel="stylesheet" href="${base}css/editorial.css">${cards ? `
+  <link rel="preload" href="${base}fonts/oswald-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${base}fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="${base}css/visual.css">` : ""}
 </head>`;
 }
 
@@ -151,7 +165,43 @@ function footer() {
 }
 
 /* --------------------------------------------------------------- homepage */
-function renderHome() {
+/* ------------------------------------------------- visual case-study cards */
+// Each card: a two-line title (sans name, serif result) over a wide panel of
+// phone screens. Two compositions alternate so neighbouring cards never match:
+//   trio — three phones, the outer two cropped by the panel edges
+//   pair — two phones side by side, stepped
+const STAGE_W = 720; // the card stage is 720×540, scaled to the panel by js/editorial.js
+const compOf = (i) => ((Math.floor(i / 2) + i) % 2 === 0 ? "trio" : "pair");
+
+function workCards() {
+  const cards = caseStudies
+    .map((cs, i) => {
+      const comp = compOf(i);
+      const phones = comp === "trio"
+        ? `${phone(cs.mockup, "b")}${phone(cs.mockup, "a")}${phone(cs.mockup, "b")}`
+        : `${phone(cs.mockup, "a")}${phone(cs.mockup, "b")}`;
+      return `<li class="vc" data-reveal>
+          <a class="vc__a" href="work/${cs.slug}.html">
+            <h3 class="vc__t"><span class="vc__t1">${esc(nameOf(cs))}</span><span class="vc__t2">${esc(impactOf(cs))}</span></h3>
+            <span class="vc__n" aria-hidden="true">${nn(i)}</span>
+            <span class="vc__go" aria-hidden="true">${arrowNE}</span>
+            <div class="vc__media" data-stage-w="${STAGE_W}" aria-hidden="true">
+              <div class="vstage vstage--${comp}">${phones}</div>
+            </div>
+          </a>
+        </li>`;
+    })
+    .join("\n        ");
+
+  return `<section class="work work--cards" id="work" data-spy="work" aria-labelledby="work-h">
+      <h2 class="work__head kv" id="work-h"><span class="kv__k">Selected Work:</span><span class="kv__v">${caseStudies.length} Case Studies</span></h2>
+      <ul class="vc-grid">
+        ${cards}
+      </ul>
+    </section>`;
+}
+
+function renderHome({ cards = false } = {}) {
   const heroSlides = caseStudies.map(slideSingle).join("");
 
   const rows = caseStudies
@@ -191,7 +241,7 @@ function renderHome() {
   const roll = (href, label, ext) =>
     `<a class="roll" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ""}><span class="roll__in"><span>${esc(label)}</span><span aria-hidden="true">${esc(label)}</span></span></a>`;
 
-  return `${head({ title: `${site.name} — ${site.role}`, description: site.bio })}
+  return `${head({ title: `${site.name} — ${site.role}`, description: site.bio, cards })}
 <body class="home">
   ${header("home")}
 
@@ -205,7 +255,7 @@ function renderHome() {
       <p class="statement" data-lines>${esc(copy.about)}</p>
     </section>
 
-    <section class="work" id="work" data-spy="work" aria-labelledby="work-h">
+    ${cards ? workCards() : `<section class="work" id="work" data-spy="work" aria-labelledby="work-h">
       <h2 class="work__head kv" id="work-h"><span class="kv__k">Selected Work:</span><span class="kv__v">${caseStudies.length} Case Studies</span></h2>
       <ol class="wl">
         ${rows}
@@ -216,7 +266,7 @@ function renderHome() {
           ${captions}
         </div>
       </div>
-    </section>
+    </section>`}
 
     <section class="impact" data-spy="work" aria-labelledby="impact-h">
       <h2 class="impact__head kv" id="impact-h"><span class="kv__k">Impact:</span><span class="kv__v">Selected Results</span></h2>
@@ -360,14 +410,25 @@ function renderCase(cs, i) {
 
 /* -------------------------------------------------------------------- run */
 export async function buildEditorial() {
-  await mkdir(join(OUT, "work"), { recursive: true });
-  await mkdir(join(OUT, "assets"), { recursive: true });
-  await copyFile(join(ROOT, "assets", "mark.png"), join(OUT, "assets", "mark.png"));
-  await writeFile(join(OUT, "index.html"), renderHome(), "utf8");
-  for (let i = 0; i < caseStudies.length; i++) {
-    await writeFile(join(OUT, "work", `${caseStudies[i].slug}.html`), renderCase(caseStudies[i], i), "utf8");
+  for (const v of VARIANTS) {
+    const out = join(ROOT, "versions", v.dir);
+    await mkdir(join(out, "work"), { recursive: true });
+    await mkdir(join(out, "assets"), { recursive: true });
+    await copyFile(join(ROOT, "assets", "mark.png"), join(out, "assets", "mark.png"));
+    if (out !== EDITORIAL) {
+      // shared static files come from the editorial design, so there's one source
+      for (const f of ["css/editorial.css", "css/mockups.css", "js/editorial.js",
+        "fonts/inter-tight.woff2", "fonts/newsreader.woff2", "fonts/InterTight-OFL.txt", "fonts/Newsreader-OFL.txt"]) {
+        await mkdir(dirname(join(out, f)), { recursive: true });
+        await copyFile(join(EDITORIAL, f), join(out, f));
+      }
+    }
+    await writeFile(join(out, "index.html"), renderHome({ cards: v.cards }), "utf8");
+    for (let i = 0; i < caseStudies.length; i++) {
+      await writeFile(join(out, "work", `${caseStudies[i].slug}.html`), renderCase(caseStudies[i], i), "utf8");
+    }
+    console.log(`Built versions/${v.dir}/: index.html + ${caseStudies.length} case study pages.`);
   }
-  console.log(`Built versions/editorial/: index.html + ${caseStudies.length} case study pages.`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

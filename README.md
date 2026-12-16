@@ -75,6 +75,16 @@ node build-editorial.mjs   # writes versions/editorial/index.html + work/<slug>.
   `css/styles.css`), `versions/editorial/js/editorial.js` (line
   reveals, hover previews, scroll-spy).
 
+### Editorial — Visual (a variant of the editorial design)
+
+`versions/editorial-visual/` is the editorial design with the numbered work
+index swapped for large visual case-study cards: a two-line title (Oswald 600
+name, Instrument Serif result — both SIL OFL, self-hosted in its `fonts/`)
+over a wide panel of phone screens. `node build-editorial.mjs` writes both
+designs. Its `css/editorial.css`, `css/mockups.css`, `js/editorial.js` and
+shared fonts are copied from `versions/editorial/` on every build, so edit
+them there; the card styles live only in `versions/editorial-visual/css/visual.css`.
+
 ## Choosing the homepage (swap any time)
 
 **`live-site.json`** decides which design visitors see at the site root. Edit
