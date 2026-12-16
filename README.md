@@ -85,12 +85,11 @@ designs. Its `css/editorial.css`, `css/mockups.css`, `js/editorial.js` and
 shared fonts are copied from `versions/editorial/` on every build, so edit
 them there; the card styles live only in `versions/editorial-visual/css/visual.css`.
 
-Its giant name is set to span the page edge to edge (js/editorial.js fits it)
-and stacks onto two lines at 760px and below. The design font is **Merci
-Bolder** (Merci Studio, Envato), which isn't included; **Anybody** (SIL OFL,
-condensed, weight 900) stands in. To use Merci Bolder, add its web font as
-`versions/editorial-visual/fonts/merci-bolder.woff2` and uncomment the
-`@font-face` rule at the top of `css/visual.css`.
+Its giant name is hand lettering, saved as SVGs in
+`versions/editorial-visual/assets/` (`name-lucia-scott.svg` for one line,
+`name-lucia.svg` + `name-scott.svg` for the stacked version at 760px and
+below). The build inlines them, so they take the text colour set in
+`css/visual.css` and span the page edge to edge. Swap the files to change it.
 
 ## Choosing the homepage (swap any time)
 

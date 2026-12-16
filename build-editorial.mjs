@@ -17,7 +17,7 @@
 // or as the homepage — see live-site.json.
 // Pure Node, no dependencies.
 // ---------------------------------------------------------------------------
-import { writeFile, mkdir, copyFile } from "node:fs/promises";
+import { writeFile, mkdir, copyFile, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { site, caseStudies } from "./data/site.mjs";
@@ -29,8 +29,9 @@ const EDITORIAL = join(ROOT, "versions", "editorial");
 // Designs this script writes. Both share every template below; "cards" swaps the
 // home page's numbered work index for large visual case-study cards.
 //   editorial         → versions/editorial/        (numbered work index)
-//   editorial-visual  → versions/editorial-visual/ (visual cards + a poster-style
-//                       name that spans the page and stacks on small screens; its css/js/fonts
+//   editorial-visual  → versions/editorial-visual/ (visual cards + a hand-lettered
+//                       name, inlined from its assets/name-*.svg, that spans the page
+//                       and stacks on small screens; its css/js/fonts
 //                       are copied from versions/editorial/ on every build, except
 //                       css/visual.css and its two extra fonts, which live only there)
 const VARIANTS = [
@@ -121,8 +122,7 @@ function head({ title, description, base = "", cards = false, poster = false }) 
   <link rel="stylesheet" href="${base}css/editorial.css">${cards ? `
   <link rel="preload" href="${base}fonts/oswald-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${base}fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="${base}css/visual.css">` : ""}${poster ? `
-  <link rel="preload" href="${base}fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>` : ""}
+  <link rel="stylesheet" href="${base}css/visual.css">` : ""}
 </head>`;
 }
 
@@ -203,7 +203,7 @@ function workCards() {
     </section>`;
 }
 
-function renderHome({ cards = false, poster = false } = {}) {
+function renderHome({ cards = false, poster = false, nameArt = null } = {}) {
   const heroSlides = caseStudies.map(slideSingle).join("");
 
   const rows = caseStudies
@@ -251,10 +251,7 @@ function renderHome({ cards = false, poster = false } = {}) {
     <section class="hero${poster ? " hero--poster" : ""}" id="top" data-spy="index">
       ${poster
         ? `<div class="hero__stage">${tile(heroSlides, { cls: "hero__tile", cycle: true })}</div>
-      <h1 class="hero__name hero__name--fit" data-fit aria-label="${esc(site.name)}"><span class="hero__line" data-fit-line aria-hidden="true">${site.name
-            .split(" ")
-            .map((w) => `<span class="hero__w" data-fit-w>${esc(w)}</span>`)
-            .join(" ")}</span></h1>`
+      <h1 class="hero__name hero__name--art"><span class="vh">${esc(site.name)}</span><span class="hero__art hero__art--line" aria-hidden="true">${nameArt.line}</span><span class="hero__art hero__art--stack" aria-hidden="true">${nameArt.first}${nameArt.last}</span></h1>`
         : `${tile(heroSlides, { cls: "hero__tile", cycle: true })}
       <h1 class="hero__name">${esc(site.name)}</h1>`}
     </section>
@@ -431,7 +428,13 @@ export async function buildEditorial() {
         await copyFile(join(EDITORIAL, f), join(out, f));
       }
     }
-    await writeFile(join(out, "index.html"), renderHome({ cards: v.cards, poster: v.poster }), "utf8");
+    // the hand-lettered name: one line, plus each word on its own for stacking
+    const nameArt = v.poster
+      ? Object.fromEntries(await Promise.all([["line", "lucia-scott"], ["first", "lucia"], ["last", "scott"]].map(
+          async ([k, f]) => [k, (await readFile(join(out, "assets", `name-${f}.svg`), "utf8")).trim()
+            .replace("<svg ", '<svg focusable="false" ')])))
+      : null;
+    await writeFile(join(out, "index.html"), renderHome({ cards: v.cards, poster: v.poster, nameArt }), "utf8");
     for (let i = 0; i < caseStudies.length; i++) {
       await writeFile(join(out, "work", `${caseStudies[i].slug}.html`), renderCase(caseStudies[i], i), "utf8");
     }
