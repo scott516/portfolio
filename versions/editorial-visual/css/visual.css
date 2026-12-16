@@ -45,6 +45,7 @@
    ========================================================================== */
 .hero__name--fit {
   --stack: 0;
+  color: #fe2121; /* poster red */
   /* close fallback until js/editorial.js measures: page width ÷ the name's
      width in em in the stand-in font */
   font: 900 calc((100vw - 2 * var(--m)) / 5.28) / .7 "Merci Bolder", "Anybody", var(--sans);
