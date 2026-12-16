@@ -19,6 +19,7 @@
 // ---------------------------------------------------------------------------
 import { writeFile, mkdir, copyFile, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { site, caseStudies } from "./data/site.mjs";
 import { phoneScreen } from "./build.mjs";
@@ -102,6 +103,19 @@ const slideSingle = (cs, i) =>
 const slidePair = (cs, i, on) =>
   `<div class="stage__slide stage__slide--pair${on ? " is-on" : ""}" data-i="${i}">${phone(cs.mockup, "a")}${phone(cs.mockup, "b")}</div>`;
 
+/* ------------------------------------------------------- cache busting */
+// GitHub Pages lets browsers cache CSS/JS for 10 minutes, so after a deploy a
+// visitor could get new HTML with old styles. Each link carries a hash of the
+// file's contents instead, so a changed file is always fetched fresh.
+let VER = {};
+const bust = (f) => (VER[f] ? `?v=${VER[f]}` : "");
+async function hashStatic(out) {
+  VER = {};
+  for (const f of ["css/mockups.css", "css/editorial.css", "css/visual.css", "js/editorial.js"]) {
+    try { VER[f] = createHash("sha1").update(await readFile(join(out, f))).digest("hex").slice(0, 8); } catch {}
+  }
+}
+
 /* --------------------------------------------------------------- <head> */
 function head({ title, description, base = "", cards = false, poster = false }) {
   return `<!doctype html>
@@ -119,11 +133,11 @@ function head({ title, description, base = "", cards = false, poster = false }) 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3C/svg%3E">
   <link rel="preload" href="${base}fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${base}fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="${base}css/mockups.css">
-  <link rel="stylesheet" href="${base}css/editorial.css">${cards ? `
+  <link rel="stylesheet" href="${base}css/mockups.css${bust("css/mockups.css")}">
+  <link rel="stylesheet" href="${base}css/editorial.css${bust("css/editorial.css")}">${cards ? `
   <link rel="preload" href="${base}fonts/oswald-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${base}fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="${base}css/visual.css">` : ""}
+  <link rel="stylesheet" href="${base}css/visual.css${bust("css/visual.css")}">` : ""}
 </head>`;
 }
 
@@ -306,7 +320,7 @@ function renderHome({ cards = false, poster = false, nameArt = null } = {}) {
 
   ${footer()}
 
-  <script src="js/editorial.js" defer></script>
+  <script src="js/editorial.js${bust("js/editorial.js")}" defer></script>
 </body>
 </html>
 `;
@@ -412,7 +426,7 @@ function renderCase(cs, i) {
 
   ${footer()}
 
-  <script src="../js/editorial.js" defer></script>
+  <script src="../js/editorial.js${bust("js/editorial.js")}" defer></script>
 </body>
 </html>
 `;
@@ -433,6 +447,7 @@ export async function buildEditorial() {
         await copyFile(join(EDITORIAL, f), join(out, f));
       }
     }
+    await hashStatic(out);
     // the hand-lettered name, one word per line
     const nameArt = v.poster
       ? Object.fromEntries(await Promise.all([["first", "lucia"], ["last", "scott"]].map(
