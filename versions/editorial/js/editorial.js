@@ -56,6 +56,40 @@
     r.addEventListener("focusin", function () { activate(i); });
   });
 
+  /* ------------------- fit a giant name edge to edge ([data-fit]) */
+  // One line: the whole name fills the width. Stacked (CSS sets --stack: 1 on
+  // small screens): each word gets its own size so every line fills the width.
+  // CSS carries a close fallback size, so this only fine-tunes (e.g. for a
+  // different font or a scrollbar).
+  function fitText(el) {
+    var W = el.clientWidth;
+    var line = el.querySelector("[data-fit-line]");
+    var words = $$("[data-fit-w]", el);
+    if (!W || !line) return;
+    var stacked = getComputedStyle(el).getPropertyValue("--stack").trim() === "1";
+    el.style.fontSize = "100px";
+    words.forEach(function (w) { w.style.fontSize = stacked ? "100px" : ""; });
+    if (stacked) {
+      var sizes = words.map(function (w) { return 100 * W / w.getBoundingClientRect().width; });
+      words.forEach(function (w, n) { w.style.fontSize = sizes[n].toFixed(2) + "px"; });
+      el.style.fontSize = Math.min.apply(null, sizes).toFixed(2) + "px";
+    } else {
+      el.style.fontSize = (100 * W / line.getBoundingClientRect().width).toFixed(2) + "px";
+    }
+    el.classList.add("is-fit");
+  }
+  $$("[data-fit]").forEach(function (el) {
+    var go = function () { fitText(el); };
+    go();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+    if ("ResizeObserver" in window) {
+      var lastW = 0;
+      new ResizeObserver(function () { if (el.clientWidth !== lastW) { lastW = el.clientWidth; go(); } }).observe(el);
+    } else {
+      window.addEventListener("resize", go);
+    }
+  });
+
   /* --------------------------------------- split statements into lines */
   function split(el) {
     var text = el.getAttribute("data-text");

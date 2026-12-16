@@ -21,6 +21,72 @@
   font-display: swap;
 }
 
+/* The giant name. Its design font is Merci Bolder (Merci Studio, sold on
+   Envato), which isn't included here. Anybody (SIL OFL), set condensed at its
+   heaviest weight, stands in for it. To use the real font, put its web file in
+   fonts/ and uncomment this rule; the name switches over automatically and
+   js/editorial.js re-fits it to the page width:
+@font-face {
+  font-family: "Merci Bolder";
+  src: url("../fonts/merci-bolder.woff2") format("woff2");
+  font-display: swap;
+}
+*/
+@font-face {
+  font-family: "Anybody";
+  src: url("../fonts/anybody.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   Hero name — spans the page edge to edge; stacks on small screens
+   ========================================================================== */
+.hero__name--fit {
+  --stack: 0;
+  /* close fallback until js/editorial.js measures: page width ÷ the name's
+     width in em in the stand-in font */
+  font: 900 calc((100vw - 2 * var(--m)) / 5.28) / .7 "Merci Bolder", "Anybody", var(--sans);
+  font-stretch: 78%;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+  bottom: calc(var(--m) - .07em);
+}
+.hero__line { display: inline-block; }
+
+@media (max-width: 760px) {
+  .hero--poster {
+    display: flex;
+    flex-direction: column;
+  }
+  /* the screen tile takes whatever height the stacked name leaves */
+  .hero__stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: calc(var(--top) + 2.6em) 0 4vh; /* clear the header nav */
+    container-type: size;
+  }
+  .hero--poster .hero__tile {
+    width: min(53.07vw, 66cqh);
+    min-width: 0;
+    transform: translate(-50%, -50%);
+  }
+  .hero__name--fit {
+    --stack: 1;
+    position: relative;
+    left: auto; right: auto; bottom: auto;
+    margin: 0 var(--m) var(--m);
+  }
+  .hero__line { display: block; }
+  .hero__w { display: block; width: max-content; }
+  .hero__w:nth-child(1) { font-size: calc((100vw - 2 * var(--m)) / 2.39); }
+  .hero__w:nth-child(2) { font-size: calc((100vw - 2 * var(--m)) / 2.706); margin-top: .1em; }
+}
+
 :root {
   --vc-card: #fff;
   --vc-panel: #efeeeb;

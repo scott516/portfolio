@@ -29,12 +29,13 @@ const EDITORIAL = join(ROOT, "versions", "editorial");
 // Designs this script writes. Both share every template below; "cards" swaps the
 // home page's numbered work index for large visual case-study cards.
 //   editorial         → versions/editorial/        (numbered work index)
-//   editorial-visual  → versions/editorial-visual/ (visual cards; its css/js/fonts
+//   editorial-visual  → versions/editorial-visual/ (visual cards + a poster-style
+//                       name that spans the page and stacks on small screens; its css/js/fonts
 //                       are copied from versions/editorial/ on every build, except
 //                       css/visual.css and its two extra fonts, which live only there)
 const VARIANTS = [
   { dir: "editorial", cards: false },
-  { dir: "editorial-visual", cards: true },
+  { dir: "editorial-visual", cards: true, poster: true },
 ];
 
 /* ------------------------------------------------------ editorial copy */
@@ -100,7 +101,7 @@ const slidePair = (cs, i, on) =>
   `<div class="stage__slide stage__slide--pair${on ? " is-on" : ""}" data-i="${i}">${phone(cs.mockup, "a")}${phone(cs.mockup, "b")}</div>`;
 
 /* --------------------------------------------------------------- <head> */
-function head({ title, description, base = "", cards = false }) {
+function head({ title, description, base = "", cards = false, poster = false }) {
   return `<!doctype html>
 <html lang="en" data-theme="light">
 <head>
@@ -120,7 +121,8 @@ function head({ title, description, base = "", cards = false }) {
   <link rel="stylesheet" href="${base}css/editorial.css">${cards ? `
   <link rel="preload" href="${base}fonts/oswald-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${base}fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="${base}css/visual.css">` : ""}
+  <link rel="stylesheet" href="${base}css/visual.css">` : ""}${poster ? `
+  <link rel="preload" href="${base}fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>` : ""}
 </head>`;
 }
 
@@ -201,7 +203,7 @@ function workCards() {
     </section>`;
 }
 
-function renderHome({ cards = false } = {}) {
+function renderHome({ cards = false, poster = false } = {}) {
   const heroSlides = caseStudies.map(slideSingle).join("");
 
   const rows = caseStudies
@@ -241,14 +243,20 @@ function renderHome({ cards = false } = {}) {
   const roll = (href, label, ext) =>
     `<a class="roll" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ""}><span class="roll__in"><span>${esc(label)}</span><span aria-hidden="true">${esc(label)}</span></span></a>`;
 
-  return `${head({ title: `${site.name} — ${site.role}`, description: site.bio, cards })}
+  return `${head({ title: `${site.name} — ${site.role}`, description: site.bio, cards, poster })}
 <body class="home">
   ${header("home")}
 
   <main id="main">
-    <section class="hero" id="top" data-spy="index">
-      ${tile(heroSlides, { cls: "hero__tile", cycle: true })}
-      <h1 class="hero__name">${esc(site.name)}</h1>
+    <section class="hero${poster ? " hero--poster" : ""}" id="top" data-spy="index">
+      ${poster
+        ? `<div class="hero__stage">${tile(heroSlides, { cls: "hero__tile", cycle: true })}</div>
+      <h1 class="hero__name hero__name--fit" data-fit aria-label="${esc(site.name)}"><span class="hero__line" data-fit-line aria-hidden="true">${site.name
+            .split(" ")
+            .map((w) => `<span class="hero__w" data-fit-w>${esc(w)}</span>`)
+            .join(" ")}</span></h1>`
+        : `${tile(heroSlides, { cls: "hero__tile", cycle: true })}
+      <h1 class="hero__name">${esc(site.name)}</h1>`}
     </section>
 
     <section class="about" id="about" data-spy="about" aria-label="About">
@@ -423,7 +431,7 @@ export async function buildEditorial() {
         await copyFile(join(EDITORIAL, f), join(out, f));
       }
     }
-    await writeFile(join(out, "index.html"), renderHome({ cards: v.cards }), "utf8");
+    await writeFile(join(out, "index.html"), renderHome({ cards: v.cards, poster: v.poster }), "utf8");
     for (let i = 0; i < caseStudies.length; i++) {
       await writeFile(join(out, "work", `${caseStudies[i].slug}.html`), renderCase(caseStudies[i], i), "utf8");
     }
