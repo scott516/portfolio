@@ -1,6 +1,6 @@
 // Editorial variant interactions. Everything here is progressive enhancement:
-// with JS off the pages are fully readable, just without motion, the theme
-// switch or the hover previews.
+// with JS off the pages are fully readable, just without motion or the
+// hover previews.
 (function () {
   "use strict";
 
@@ -10,26 +10,6 @@
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
   if (hasIO && !reduce) doc.classList.add("js");
-
-  /* ---------------------------------------------------------------- theme */
-  var themeMeta = document.querySelector('meta[name="theme-color"]');
-  function applyTheme(t) {
-    doc.setAttribute("data-theme", t);
-    if (themeMeta) themeMeta.setAttribute("content", t === "dark" ? "#161310" : "#ecebeb");
-    $$("[data-theme-set]").forEach(function (b) {
-      var on = b.getAttribute("data-theme-set") === t;
-      b.classList.toggle("is-on", on);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-  }
-  applyTheme(doc.getAttribute("data-theme") === "dark" ? "dark" : "light");
-  $$("[data-theme-set]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var t = b.getAttribute("data-theme-set");
-      applyTheme(t);
-      try { localStorage.setItem("ls-theme", t); } catch (e) {}
-    });
-  });
 
   /* -------------------------------------------- scale tile stages to fit */
   var STAGE_W = 360;
@@ -156,25 +136,6 @@
       });
     }, { rootMargin: "-50% 0px -50% 0px" });
     spied.forEach(function (s) { spy.observe(s); });
-  }
-
-  /* ---------------------------------------------------- mobile menu */
-  var menuBtn = document.querySelector(".hd__menu");
-  var menu = document.getElementById("menu");
-  if (menuBtn && menu) {
-    var label = menuBtn.querySelector("[data-menu-label]");
-    var setMenu = function (open) {
-      menu.hidden = !open;
-      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      if (label) label.textContent = open ? "Close" : "Open";
-      doc.classList.toggle("menu-open", open);
-    };
-    menuBtn.addEventListener("click", function () { setMenu(menu.hidden); });
-    $$("a", menu).forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !menu.hidden) { setMenu(false); menuBtn.focus(); }
-    });
-    window.addEventListener("resize", function () { if (window.innerWidth > 760 && !menu.hidden) setMenu(false); });
   }
 
   /* ------------------------------------------------- back to top, year */

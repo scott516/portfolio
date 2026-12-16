@@ -13,44 +13,19 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-  <script>(function(){try{var t=localStorage.getItem("ls-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}})();</script>
   <link rel="stylesheet" href="css/mockups.css">
   <link rel="stylesheet" href="css/editorial.css">
 </head>
 <body class="home">
   <a class="skip" href="#main">Skip to content</a>
   <header class="hd">
-    <div class="hd__col">
-      <span class="kv__k">Lucia Scott:</span>
-      <a class="kv__v" href="#top">Senior Product Designer</a>
-    </div>
-    <div class="hd__col hd__col--wide">
-      <span class="kv__k">Status:</span>
-      <span class="kv__v">Open to senior roles</span>
-    </div>
-    <nav class="hd__col hd__col--wide" aria-label="Primary">
-      <span class="kv__k">Navigation:</span>
-      <span class="kv__v list"><a href="#top" data-spy-link="index" class="is-on" aria-current="page">Index</a><a href="#work" data-spy-link="work">Work</a><a href="#about" data-spy-link="about">About</a><a href="#contact" data-spy-link="contact">Contact</a></span>
+    <nav class="hd__nav" aria-label="Primary">
+      <a class="hd__link is-on" href="#top" data-spy-link="index" aria-current="page">Index</a>
+      <a class="hd__link" href="#work" data-spy-link="work">Work</a>
+      <a class="hd__link" href="#about" data-spy-link="about">About</a>
+      <a class="hd__link" href="#contact" data-spy-link="contact">Contact</a>
     </nav>
-    <div class="hd__col hd__col--wide">
-      <span class="kv__k">Theme:</span>
-      <span class="kv__v list" role="group" aria-label="Colour theme"><button type="button" data-theme-set="light">Light Mode</button><button type="button" data-theme-set="dark">Dark Mode</button></span>
-    </div>
-    <button class="hd__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="kv__k">Menu:</span><span class="kv__v" data-menu-label>Open</span></button>
   </header>
-
-  <div class="menu" id="menu" hidden>
-    <nav class="menu__list" aria-label="Primary (mobile)">
-      <a class="menu__row" href="#top"><span class="menu__n">01</span><span class="menu__t">Index</span><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3 2h5v5" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>
-      <a class="menu__row" href="#work"><span class="menu__n">02</span><span class="menu__t">Work</span><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3 2h5v5" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>
-      <a class="menu__row" href="#about"><span class="menu__n">03</span><span class="menu__t">About</span><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3 2h5v5" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>
-      <a class="menu__row" href="#contact"><span class="menu__n">04</span><span class="menu__t">Contact</span><svg class="ico" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3 2h5v5" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>
-    </nav>
-    <div class="menu__meta">
-      <div class="kv "><span class="kv__k">Status:</span><span class="kv__v">Open to senior roles</span></div>
-      <div class="kv"><span class="kv__k">Theme:</span><span class="kv__v list" role="group" aria-label="Colour theme"><button type="button" data-theme-set="light">Light Mode</button><button type="button" data-theme-set="dark">Dark Mode</button></span></div>
-    </div>
-  </div>
 
   <main id="main">
     <section class="hero" id="top" data-spy="index">

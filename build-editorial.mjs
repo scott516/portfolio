@@ -105,7 +105,6 @@ function head({ title, description, base = "" }) {
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161310'/%3E%3C/svg%3E">
   <link rel="preload" href="${base}fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${base}fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-  <script>(function(){try{var t=localStorage.getItem("ls-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}})();</script>
   <link rel="stylesheet" href="${base}css/mockups.css">
   <link rel="stylesheet" href="${base}css/editorial.css">
 </head>`;
@@ -122,47 +121,20 @@ function header(page) {
     { key: "contact", label: "Contact", href: `${home}#contact` },
   ];
   const active = page === "home" ? "index" : "work";
+  // One link per header column, spread across the full width of the page.
   const navLinks = links
-    .map((l) => `<a href="${l.href}" data-spy-link="${l.key}"${l.key === active ? ' class="is-on" aria-current="page"' : ""}>${l.label}</a>`)
-    .join("");
-  const themeBtns = `<button type="button" data-theme-set="light">Light Mode</button><button type="button" data-theme-set="dark">Dark Mode</button>`;
-
-  const menuRows = links
-    .map(
-      (l, i) => `<a class="menu__row" href="${l.href}"><span class="menu__n">${nn(i)}</span><span class="menu__t">${l.label}</span>${arrowNE}</a>`
-    )
+    .map((l) => {
+      const on = l.key === active;
+      return `<a class="hd__link${on ? " is-on" : ""}" href="${l.href}" data-spy-link="${l.key}"${on ? ' aria-current="page"' : ""}>${l.label}</a>`;
+    })
     .join("\n      ");
 
   return `<a class="skip" href="#main">Skip to content</a>
   <header class="hd">
-    <div class="hd__col">
-      <span class="kv__k">${esc(site.name)}:</span>
-      <a class="kv__v" href="${home || "#top"}">${esc(site.role)}</a>
-    </div>
-    <div class="hd__col hd__col--wide">
-      <span class="kv__k">Status:</span>
-      <span class="kv__v">${esc(copy.status)}</span>
-    </div>
-    <nav class="hd__col hd__col--wide" aria-label="Primary">
-      <span class="kv__k">Navigation:</span>
-      <span class="kv__v list">${navLinks}</span>
+    <nav class="hd__nav" aria-label="Primary">
+      ${navLinks}
     </nav>
-    <div class="hd__col hd__col--wide">
-      <span class="kv__k">Theme:</span>
-      <span class="kv__v list" role="group" aria-label="Colour theme">${themeBtns}</span>
-    </div>
-    <button class="hd__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="kv__k">Menu:</span><span class="kv__v" data-menu-label>Open</span></button>
-  </header>
-
-  <div class="menu" id="menu" hidden>
-    <nav class="menu__list" aria-label="Primary (mobile)">
-      ${menuRows}
-    </nav>
-    <div class="menu__meta">
-      ${kv("Status:", esc(copy.status))}
-      <div class="kv"><span class="kv__k">Theme:</span><span class="kv__v list" role="group" aria-label="Colour theme">${themeBtns}</span></div>
-    </div>
-  </div>`;
+  </header>`;
 }
 
 /* ------------------------------------------------------------- footer */

@@ -58,8 +58,8 @@ node build-editorial.mjs   # writes versions/editorial/index.html + work/<slug>.
 ```
 
 - **Look:** warm off-white `#ecebeb`, near-black `#161310`, grey labels
-  `#787878`; a light/dark mode switch (remembered per visitor); a fixed
-  four-column header of grey label / bold value pairs; a giant serif name;
+  `#787878`; a fixed header nav (Index, Work, About, Contact) spread one
+  link per column across the page; a giant serif name;
   a centred serif statement; a numbered work index with a hover preview.
 - **Grid:** 15 columns in vw units (1.39vw margins and gutters).
 - **Type:** Newsreader (light, optical sizes) for display and Inter Tight for
@@ -72,8 +72,8 @@ node build-editorial.mjs   # writes versions/editorial/index.html + work/<slug>.
   the status line, about statement, contact blurb and short work-index
   labels), `versions/editorial/css/editorial.css`,
   `versions/editorial/css/mockups.css` (the phone mockup styles, copied from
-  `css/styles.css`), `versions/editorial/js/editorial.js` (theme, line
-  reveals, hover previews, scroll-spy, mobile menu).
+  `css/styles.css`), `versions/editorial/js/editorial.js` (line
+  reveals, hover previews, scroll-spy).
 
 ## Choosing the homepage (swap any time)
 
