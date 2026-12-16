@@ -42,7 +42,11 @@ async function buildVersionsPage() {
     swatchCard({ label: "Default — Figma exact", accent: "#ff0000", note: "The original template match: red accent.", href: "index.html" }),
     ...variants.map((v) => swatchCard({ label: v.label, accent: v.accent, note: v.note, href: `versions/${v.slug}/index.html` })),
     swatchCard({ label: "Editorial", accent: "#161310", note: "A separate redesign: display serif, 15-column grid, numbered work index (built by build-editorial.mjs).", href: "versions/editorial/index.html" }),
-    swatchCard({ label: "Editorial — Visual", accent: "#efeeeb", note: "Editorial with the work index swapped for large visual case-study cards (built by build-editorial.mjs).", href: "versions/editorial-visual/index.html" }),
+    swatchCard({ label: "Editorial — Visual · Script", accent: "#fe2121", note: "Hand lettering, traced from a specimen, linked letters.", href: "versions/editorial-visual/index.html" }),
+    swatchCard({ label: "Editorial — Visual · 1 Abra", accent: "#fe2121", note: "Abra (stand-in: Anton), lowercase.", href: "versions/editorial-visual-abra/index.html" }),
+    swatchCard({ label: "Editorial — Visual · 2 Djore", accent: "#fe2121", note: "Djore (stand-in: Marcellus), capitals.", href: "versions/editorial-visual-djore/index.html" }),
+    swatchCard({ label: "Editorial — Visual · 3 Ashcroft", accent: "#fe2121", note: "Ashcroft Black (stand-in: Alegreya Sans Black), lowercase.", href: "versions/editorial-visual-ashcroft/index.html" }),
+    swatchCard({ label: "Editorial — Visual · 4 GT Maru", accent: "#fe2121", note: "GT Maru Mega (stand-in: Bagel Fat One), capitals.", href: "versions/editorial-visual-maru/index.html" }),
   ].join("\n      ");
 
   const html = `<!doctype html>

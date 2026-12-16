@@ -36,9 +36,22 @@ const EDITORIAL = join(ROOT, "versions", "editorial");
 //                       just below the fold; its css/js/fonts
 //                       are copied from versions/editorial/ on every build, except
 //                       css/visual.css and its two extra fonts, which live only there)
+// Name versions of Editorial — Visual: same page, different lettering for the
+// giant name. Each folder holds its own assets/name-lucia.svg + name-scott.svg;
+// everything else (css/visual.css, fonts) is copied from versions/editorial-visual/.
+// The font versions use free stand-ins until the real fonts are licensed.
+export const NAME_VERSIONS = [
+  { dir: "editorial-visual", label: "Script", note: "Hand lettering, traced from a specimen, linked letters." },
+  { dir: "editorial-visual-abra", label: "1 · Abra", note: "Abra (stand-in: Anton), lowercase." },
+  { dir: "editorial-visual-djore", label: "2 · Djore", note: "Djore (stand-in: Marcellus), capitals." },
+  { dir: "editorial-visual-ashcroft", label: "3 · Ashcroft", note: "Ashcroft Black (stand-in: Alegreya Sans Black), lowercase." },
+  { dir: "editorial-visual-maru", label: "4 · GT Maru", note: "GT Maru Mega (stand-in: Bagel Fat One), capitals." },
+];
+const VISUAL = join(ROOT, "versions", "editorial-visual");
+
 const VARIANTS = [
   { dir: "editorial", cards: false },
-  { dir: "editorial-visual", cards: true, poster: true },
+  ...NAME_VERSIONS.map((n) => ({ dir: n.dir, cards: true, poster: true })),
 ];
 
 /* ------------------------------------------------------ editorial copy */
@@ -218,7 +231,7 @@ function workCards() {
     </section>`;
 }
 
-function renderHome({ cards = false, poster = false, nameArt = null } = {}) {
+function renderHome({ cards = false, poster = false, nameArt = null, ratio = 4.7 } = {}) {
   const heroSlides = caseStudies.map(slideSingle).join("");
 
   const rows = caseStudies
@@ -266,7 +279,7 @@ function renderHome({ cards = false, poster = false, nameArt = null } = {}) {
     <section class="hero${poster ? " hero--poster" : ""}" id="top" data-spy="index">
       ${poster
         ? `<h1 class="vh">${esc(site.name)}</h1>
-      <div class="hero__screen">
+      <div class="hero__screen" style="--r1: ${ratio}">
         <div class="hero__stage">${tile(heroSlides, { cls: "hero__tile", cycle: true })}</div>
         <div class="hero__art hero__art--first" aria-hidden="true">${nameArt.first}</div>
       </div>
@@ -447,14 +460,26 @@ export async function buildEditorial() {
         await copyFile(join(EDITORIAL, f), join(out, f));
       }
     }
+    if (v.poster && out !== VISUAL) {
+      // the visual design's own styles and card fonts
+      for (const f of ["css/visual.css", "fonts/oswald-600.woff2", "fonts/instrument-serif.woff2",
+        "fonts/Oswald-OFL.txt", "fonts/InstrumentSerif-OFL.txt"]) {
+        await mkdir(dirname(join(out, f)), { recursive: true });
+        await copyFile(join(VISUAL, f), join(out, f));
+      }
+    }
     await hashStatic(out);
-    // the hand-lettered name, one word per line
+    // the lettered name, one word per line
     const nameArt = v.poster
       ? Object.fromEntries(await Promise.all([["first", "lucia"], ["last", "scott"]].map(
           async ([k, f]) => [k, (await readFile(join(out, "assets", `name-${f}.svg`), "utf8")).trim()
             .replace("<svg ", '<svg focusable="false" ')])))
       : null;
-    await writeFile(join(out, "index.html"), renderHome({ cards: v.cards, poster: v.poster, nameArt }), "utf8");
+    // "lucia"'s width ÷ height, so the CSS knows how tall it will be at full width
+    const ratio = nameArt
+      ? (([, , w, h]) => +(w / h).toFixed(4))(nameArt.first.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number))
+      : 4.7;
+    await writeFile(join(out, "index.html"), renderHome({ cards: v.cards, poster: v.poster, nameArt, ratio }), "utf8");
     for (let i = 0; i < caseStudies.length; i++) {
       await writeFile(join(out, "work", `${caseStudies[i].slug}.html`), renderCase(caseStudies[i], i), "utf8");
     }

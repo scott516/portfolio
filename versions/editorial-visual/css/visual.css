@@ -36,17 +36,25 @@
   overflow: visible;
 }
 .hero__screen {
+  position: relative;
   height: 100vh; height: 100svh;
   min-height: 480px;
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
+  /* how tall "lucia" is at full width (--r1 = its width ÷ height, set by the build) */
+  --word-h: calc((100vw - 2 * var(--m)) / var(--r1, 4.7));
+  --stage-top: calc(var(--top) + 2.6em);   /* clear the header nav */
 }
-/* the phone takes whatever height "lucia" leaves */
+/* The phone sits in the space above "lucia". When the word is so tall that the
+   space drops under 42% of the screen, the phone keeps that much room and
+   floats over the top of the letters instead. */
 .hero__stage {
-  position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
-  margin: calc(var(--top) + 2.6em) 0 3vh; /* clear the header nav */
+  position: absolute;
+  left: 0; right: 0;
+  top: var(--stage-top);
+  bottom: min(calc(var(--word-h) + var(--m) + 3vh), calc(100% - var(--stage-top) - 42%));
+  z-index: 1;
   container-type: size;
 }
 .hero--poster .hero__tile {

@@ -85,12 +85,28 @@ designs. Its `css/editorial.css`, `css/mockups.css`, `js/editorial.js` and
 shared fonts are copied from `versions/editorial/` on every build, so edit
 them there; the card styles live only in `versions/editorial-visual/css/visual.css`.
 
-Its giant name is hand lettering, saved as SVGs in
-`versions/editorial-visual/assets/`: `name-lucia.svg` fills the width at the
-bottom of the first screen and `name-scott.svg` sits under it, just below the
-fold (`name-lucia-scott.svg` is a one-line version, not used on the page). The
-build inlines them, so they take the text colour set in `css/visual.css`.
-Swap the files to change it.
+Its giant name is lettering saved as SVGs: `assets/name-lucia.svg` fills the
+width at the bottom of the first screen and `assets/name-scott.svg` sits under
+it, just below the fold. The build inlines them, so they take the text colour
+set in `css/visual.css` (poster red). If "lucia" is too tall to leave the phone
+at least 42% of the screen, the phone floats over the top of the letters.
+
+**Name versions** — the same page with different lettering, each in its own
+folder (only its `assets/name-*.svg` differ; listed in `NAME_VERSIONS` in
+`build-editorial.mjs` and in the `versions.html` gallery):
+
+| # | Folder | Lettering |
+|---|---|---|
+| Script | `versions/editorial-visual/` | Hand lettering traced from a specimen, letters linked |
+| 1 | `versions/editorial-visual-abra/` | Abra — stand-in Anton (OFL), lowercase |
+| 2 | `versions/editorial-visual-djore/` | Djore — stand-in Marcellus (OFL), capitals |
+| 3 | `versions/editorial-visual-ashcroft/` | Ashcroft Black — stand-in Alegreya Sans Black (OFL), lowercase |
+| 4 | `versions/editorial-visual-maru/` | GT Maru Mega — stand-in Bagel Fat One (OFL), capitals |
+
+Abra, Djore, Ashcroft and GT Maru are commercial fonts (Ashcroft and GT Maru were
+only available as trials), so each version uses the closest free font, set as
+outlines. To use a real font once it's licensed, set the two words in it as SVG
+outlines and replace that folder's `name-lucia.svg` / `name-scott.svg`.
 
 ## Choosing the homepage (swap any time)
 
