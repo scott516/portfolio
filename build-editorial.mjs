@@ -46,6 +46,7 @@ export const NAME_VERSIONS = [
   { dir: "editorial-visual-djore", label: "2 · Djore", note: "Djore (stand-in: Marcellus), capitals." },
   { dir: "editorial-visual-ashcroft", label: "3 · Ashcroft", note: "Ashcroft Black (stand-in: Alegreya Sans Black), lowercase." },
   { dir: "editorial-visual-maru", label: "4 · GT Maru", note: "GT Maru Mega (stand-in: Bagel Fat One), capitals." },
+  { dir: "editorial-visual-meat", label: "5 · Meat", note: "Meat by HVNTER, capitals traced from a specimen." },
 ];
 const VISUAL = join(ROOT, "versions", "editorial-visual");
 

@@ -65,7 +65,7 @@
 }
 .hero__art {
   padding: 0 var(--m);
-  color: #fe2121;     /* poster red */
+  color: #171bdd;     /* poster blue */
   line-height: 0;
 }
 .hero__art--first { padding-bottom: var(--m); }

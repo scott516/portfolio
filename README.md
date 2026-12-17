@@ -88,7 +88,7 @@ them there; the card styles live only in `versions/editorial-visual/css/visual.c
 Its giant name is lettering saved as SVGs: `assets/name-lucia.svg` fills the
 width at the bottom of the first screen and `assets/name-scott.svg` sits under
 it, just below the fold. The build inlines them, so they take the text colour
-set in `css/visual.css` (poster red). If "lucia" is too tall to leave the phone
+set in `css/visual.css` (poster blue, #171bdd). If "lucia" is too tall to leave the phone
 at least 42% of the screen, the phone floats over the top of the letters.
 
 **Name versions** — the same page with different lettering, each in its own
@@ -102,6 +102,7 @@ folder (only its `assets/name-*.svg` differ; listed in `NAME_VERSIONS` in
 | 2 | `versions/editorial-visual-djore/` | Djore — stand-in Marcellus (OFL), capitals |
 | 3 | `versions/editorial-visual-ashcroft/` | Ashcroft Black — stand-in Alegreya Sans Black (OFL), lowercase |
 | 4 | `versions/editorial-visual-maru/` | GT Maru Mega — stand-in Bagel Fat One (OFL), capitals |
+| 5 | `versions/editorial-visual-meat/` | Meat (HVNTER) — capitals traced from a specimen image |
 
 Abra, Djore, Ashcroft and GT Maru are commercial fonts (Ashcroft and GT Maru were
 only available as trials), so each version uses the closest free font, set as
