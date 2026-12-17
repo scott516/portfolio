@@ -66,6 +66,12 @@ const copy = {
     "products end-to-end across native mobile and web. Data-driven, AI-forward, " +
     "and collaborative with product & engineering, focused on shipping real, " +
     "measurable impact.",
+  // the short third-person bio at the top of the Editorial — Visual home page
+  intro:
+    "London-based product designer with 5+ years’ experience owning complex B2C " +
+    "products end-to-end across native mobile and web. AI-forward and data-driven, " +
+    "working closely with product and engineering to ship measurable impact. " +
+    "Currently Senior Product Designer at VoucherCodes, part of Ziff Davis.",
   contact:
     "Available for senior product design roles. If you're building something " +
     "people use every day, I'd love to hear about it.",
@@ -282,7 +288,10 @@ function renderHome({ cards = false, poster = false, nameArt = null, ratio = 4.7
       ${poster
         ? `<h1 class="vh">${esc(site.name)}</h1>
       <div class="hero__screen" style="--r1: ${ratio}">
-        <p class="hero__intro" id="about">${esc(copy.about)}</p>
+        <div class="hero__intro" id="about">
+          <p class="hero__intro-name">${esc(site.name)}</p>
+          <p>${esc(copy.intro).replace("end-to-end", '<span style="white-space:nowrap">end-to-end</span>')}</p>
+        </div>
         <div class="hero__stage">${tile(heroSlides, { cls: "hero__tile", cycle: true })}</div>
         <div class="hero__art hero__art--first" aria-hidden="true">${nameArt.first}</div>
       </div>`

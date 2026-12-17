@@ -39,8 +39,8 @@
   position: relative;
   height: 100vh; height: 100svh;
   /* tall lettering: grow the screen so the word starts below the intro
-     (about ten lines of it) instead of running into the text */
-  min-height: max(480px, calc(var(--top) + 2.6em + 13.5 * var(--fs-ui) + var(--word-h) + var(--m)));
+     (name plus bio, about twelve lines) instead of running into the text */
+  min-height: max(480px, calc(var(--top) + 2.6em + 17 * var(--fs-ui) + var(--word-h) + var(--m)));
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -60,6 +60,7 @@
   letter-spacing: -.005em;
   scroll-margin-top: var(--stage-top);   /* "About" lands at the very top */
 }
+.hero__intro-name { font-weight: 700; margin-bottom: .5em; }
 /* The phone sits in the space above "lucia". When the word is so tall that the
    space drops under 42% of the screen, the phone keeps that much room and
    floats over the top of the letters instead. */
