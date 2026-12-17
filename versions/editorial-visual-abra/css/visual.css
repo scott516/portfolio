@@ -87,7 +87,7 @@
 .hero__art svg { display: block; width: 100%; height: auto; overflow: visible; }
 
 /* on phones the intro runs under the header and the phone follows it */
-@media (max-width: 760px) {
+@media (max-width: 680px) {
   .hero__screen { height: auto; min-height: 100svh; }
   .hero__intro {
     position: static;
@@ -103,6 +103,11 @@
     flex: 1 0 320px;
     margin: 2vh 0;
   }
+}
+@media (max-width: 760px) {
+  /* editorial.css scales the nav with the width, far too big on a narrow
+     window or small tablet, so cap it */
+  :root { --fs-ui: clamp(14px, 3.73vw, 16px); }
   .hero--poster .hero__tile { width: min(53.07vw, 66cqh); }
 }
 
