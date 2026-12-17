@@ -85,14 +85,16 @@ designs. Its `css/editorial.css`, `css/mockups.css`, `js/editorial.js` and
 shared fonts are copied from `versions/editorial/` on every build, so edit
 them there; the card styles live only in `versions/editorial-visual/css/visual.css`.
 
-Its giant name is lettering saved as SVGs: `assets/name-lucia.svg` fills the
-width at the bottom of the first screen and `assets/name-scott.svg` sits under
-it, just below the fold. The build inlines them, so they take the text colour
-set in `css/visual.css` (poster blue, #171bdd). If "lucia" is too tall to leave the phone
-at least 42% of the screen, the phone floats over the top of the letters.
+Its giant name is "lucia", saved as an SVG: `assets/name-lucia.svg` fills the
+width at the bottom of the first screen. ("scott" used to sit under it, just
+below the fold; it was taken out, but some folders still keep their
+`name-scott.svg` in case it comes back.) The build inlines the SVG, so it takes
+the text colour set in `css/visual.css` (poster blue, #171bdd). If "lucia" is
+too tall to leave the phone at least 42% of the screen, the phone floats over
+the top of the letters.
 
 **Name versions** — the same page with different lettering, each in its own
-folder (only its `assets/name-*.svg` differ; listed in `NAME_VERSIONS` in
+folder (only its `assets/name-lucia.svg` differs; listed in `NAME_VERSIONS` in
 `build-editorial.mjs` and in the `versions.html` gallery):
 
 | # | Folder | Lettering |
@@ -103,6 +105,7 @@ folder (only its `assets/name-*.svg` differ; listed in `NAME_VERSIONS` in
 | 3 | `versions/editorial-visual-ashcroft/` | Ashcroft Black — stand-in Alegreya Sans Black (OFL), lowercase |
 | 4 | `versions/editorial-visual-maru/` | GT Maru Mega — stand-in Bagel Fat One (OFL), capitals |
 | 5 | `versions/editorial-visual-meat/` | Meat (HVNTER) — capitals traced from a specimen image |
+| 6 | `versions/editorial-visual-odd/` | Odd Font (Odd Hyphen Studio) — capitals traced from a specimen image |
 
 Abra, Djore, Ashcroft and GT Maru are commercial fonts (Ashcroft and GT Maru were
 only available as trials), so each version uses the closest free font, set as

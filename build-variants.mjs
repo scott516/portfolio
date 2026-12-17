@@ -48,6 +48,7 @@ async function buildVersionsPage() {
     swatchCard({ label: "Editorial — Visual · 3 Ashcroft", accent: "#171bdd", note: "Ashcroft Black (stand-in: Alegreya Sans Black), lowercase.", href: "versions/editorial-visual-ashcroft/index.html" }),
     swatchCard({ label: "Editorial — Visual · 4 GT Maru", accent: "#171bdd", note: "GT Maru Mega (stand-in: Bagel Fat One), capitals.", href: "versions/editorial-visual-maru/index.html" }),
     swatchCard({ label: "Editorial — Visual · 5 Meat", accent: "#171bdd", note: "Meat by HVNTER, capitals traced from a specimen.", href: "versions/editorial-visual-meat/index.html" }),
+    swatchCard({ label: "Editorial — Visual · 6 Odd", accent: "#171bdd", note: "Odd Font by Odd Hyphen Studio, capitals traced from a specimen.", href: "versions/editorial-visual-odd/index.html" }),
   ].join("\n      ");
 
   const html = `<!doctype html>

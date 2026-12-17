@@ -37,7 +37,7 @@ const EDITORIAL = join(ROOT, "versions", "editorial");
 //                       are copied from versions/editorial/ on every build, except
 //                       css/visual.css and its two extra fonts, which live only there)
 // Name versions of Editorial — Visual: same page, different lettering for the
-// giant name. Each folder holds its own assets/name-lucia.svg + name-scott.svg;
+// giant name ("lucia" only). Each folder holds its own assets/name-lucia.svg;
 // everything else (css/visual.css, fonts) is copied from versions/editorial-visual/.
 // The font versions use free stand-ins until the real fonts are licensed.
 export const NAME_VERSIONS = [
@@ -47,6 +47,7 @@ export const NAME_VERSIONS = [
   { dir: "editorial-visual-ashcroft", label: "3 · Ashcroft", note: "Ashcroft Black (stand-in: Alegreya Sans Black), lowercase." },
   { dir: "editorial-visual-maru", label: "4 · GT Maru", note: "GT Maru Mega (stand-in: Bagel Fat One), capitals." },
   { dir: "editorial-visual-meat", label: "5 · Meat", note: "Meat by HVNTER, capitals traced from a specimen." },
+  { dir: "editorial-visual-odd", label: "6 · Odd", note: "Odd Font by Odd Hyphen Studio, capitals traced from a specimen." },
 ];
 const VISUAL = join(ROOT, "versions", "editorial-visual");
 
@@ -283,8 +284,7 @@ function renderHome({ cards = false, poster = false, nameArt = null, ratio = 4.7
       <div class="hero__screen" style="--r1: ${ratio}">
         <div class="hero__stage">${tile(heroSlides, { cls: "hero__tile", cycle: true })}</div>
         <div class="hero__art hero__art--first" aria-hidden="true">${nameArt.first}</div>
-      </div>
-      <div class="hero__art hero__art--last" aria-hidden="true">${nameArt.last}</div>`
+      </div>`
         : `${tile(heroSlides, { cls: "hero__tile", cycle: true })}
       <h1 class="hero__name">${esc(site.name)}</h1>`}
     </section>
@@ -472,7 +472,7 @@ export async function buildEditorial() {
     await hashStatic(out);
     // the lettered name, one word per line
     const nameArt = v.poster
-      ? Object.fromEntries(await Promise.all([["first", "lucia"], ["last", "scott"]].map(
+      ? Object.fromEntries(await Promise.all([["first", "lucia"]].map(
           async ([k, f]) => [k, (await readFile(join(out, "assets", `name-${f}.svg`), "utf8")).trim()
             .replace("<svg ", '<svg focusable="false" ')])))
       : null;
