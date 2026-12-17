@@ -282,6 +282,7 @@ function renderHome({ cards = false, poster = false, nameArt = null, ratio = 4.7
       ${poster
         ? `<h1 class="vh">${esc(site.name)}</h1>
       <div class="hero__screen" style="--r1: ${ratio}">
+        <p class="hero__intro" id="about">${esc(copy.about)}</p>
         <div class="hero__stage">${tile(heroSlides, { cls: "hero__tile", cycle: true })}</div>
         <div class="hero__art hero__art--first" aria-hidden="true">${nameArt.first}</div>
       </div>`
@@ -289,9 +290,9 @@ function renderHome({ cards = false, poster = false, nameArt = null, ratio = 4.7
       <h1 class="hero__name">${esc(site.name)}</h1>`}
     </section>
 
-    <section class="about" id="about" data-spy="about" aria-label="About">
+    ${poster ? "" : `<section class="about" id="about" data-spy="about" aria-label="About">
       <p class="statement" data-lines>${esc(copy.about)}</p>
-    </section>
+    </section>`}
 
     ${cards ? workCards() : `<section class="work" id="work" data-spy="work" aria-labelledby="work-h">
       <h2 class="work__head kv" id="work-h"><span class="kv__k">Selected Work:</span><span class="kv__v">${caseStudies.length} Case Studies</span></h2>

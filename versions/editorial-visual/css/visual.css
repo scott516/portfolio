@@ -38,13 +38,27 @@
 .hero__screen {
   position: relative;
   height: 100vh; height: 100svh;
-  min-height: 480px;
+  /* tall lettering: grow the screen so the word starts below the intro
+     (about ten lines of it) instead of running into the text */
+  min-height: max(480px, calc(var(--top) + 2.6em + 13.5 * var(--fs-ui) + var(--word-h) + var(--m)));
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   /* how tall "lucia" is at full width (--r1 = its width ÷ height, set by the build) */
   --word-h: calc((100vw - 2 * var(--m)) / var(--r1, 4.7));
   --stage-top: calc(var(--top) + 2.6em);   /* clear the header nav */
+}
+/* The intro is a narrow column at the top left, lined up under "Index" and three
+   of the header's 15 columns wide. */
+.hero__intro {
+  position: absolute;
+  z-index: 2;
+  top: var(--stage-top);
+  left: var(--m);
+  width: max(200px, calc((100vw - 2 * var(--m) - 14 * var(--g)) / 5 + 2 * var(--g)));
+  font: 400 var(--fs-ui)/1.35 var(--sans);
+  letter-spacing: -.005em;
+  scroll-margin-top: var(--stage-top);   /* "About" lands at the very top */
 }
 /* The phone sits in the space above "lucia". When the word is so tall that the
    space drops under 42% of the screen, the phone keeps that much room and
@@ -71,7 +85,23 @@
 .hero__art--first { padding-bottom: var(--m); }
 .hero__art svg { display: block; width: 100%; height: auto; overflow: visible; }
 
+/* on phones the intro runs under the header and the phone follows it */
 @media (max-width: 760px) {
+  .hero__screen { height: auto; min-height: 100svh; }
+  .hero__intro {
+    position: static;
+    width: auto;
+    max-width: 34em;
+    padding: var(--stage-top) var(--m) 0;
+    font-size: 15px;
+    scroll-margin-top: 0;
+  }
+  .hero__stage {
+    position: relative;
+    top: auto; bottom: auto;
+    flex: 1 0 320px;
+    margin: 2vh 0;
+  }
   .hero--poster .hero__tile { width: min(53.07vw, 66cqh); }
 }
 

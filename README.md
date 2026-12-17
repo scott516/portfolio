@@ -85,6 +85,10 @@ designs. Its `css/editorial.css`, `css/mockups.css`, `js/editorial.js` and
 shared fonts are copied from `versions/editorial/` on every build, so edit
 them there; the card styles live only in `versions/editorial-visual/css/visual.css`.
 
+The intro sits at the top of the home page, in a narrow column lined up under
+"Index" (on phones it runs the full width under the header). It replaces the
+large centred About statement, so the "About" link leads to it.
+
 Its giant name is "lucia", saved as an SVG: `assets/name-lucia.svg` fills the
 width at the bottom of the first screen. ("scott" used to sit under it, just
 below the fold; it was taken out, but some folders still keep their
