@@ -120,11 +120,14 @@
   --vc-title: clamp(26px, 2.92vw, 64px);
 }
 
+/* the cards start straight under "lucia" (the label above them is visually
+   hidden; the gap is the name's own bottom padding) */
 .work--cards {
   display: block;
   min-height: 0;
+  padding-top: 0;
+  scroll-margin-top: calc(var(--top) + 2.6em);   /* the "Work" link lands the cards under the nav */
 }
-.work--cards .work__head { margin-bottom: 5vh; }
 
 .vc-grid {
   display: grid;

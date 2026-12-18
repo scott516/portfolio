@@ -232,7 +232,7 @@ function workCards() {
     .join("\n        ");
 
   return `<section class="work work--cards" id="work" data-spy="work" aria-labelledby="work-h">
-      <h2 class="work__head kv" id="work-h"><span class="kv__k">Selected Work:</span><span class="kv__v">${caseStudies.length} Case Studies</span></h2>
+      <h2 class="work__head kv vh" id="work-h"><span class="kv__k">Selected Work:</span><span class="kv__v">${caseStudies.length} Case Studies</span></h2>
       <ul class="vc-grid">
         ${cards}
       </ul>

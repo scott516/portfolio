@@ -87,7 +87,8 @@ them there; the card styles live only in `versions/editorial-visual/css/visual.c
 
 The intro sits at the top of the home page, in a narrow column lined up under
 "Index" (at 680px wide and below it runs the full width under the header). It replaces the
-large centred About statement, so the "About" link leads to it.
+large centred About statement, so the "About" link leads to it. The case-study
+cards start straight under "lucia" (the "Selected Work" label is visually hidden).
 
 Its giant name is "lucia", saved as an SVG: `assets/name-lucia.svg` fills the
 width at the bottom of the first screen. ("scott" used to sit under it, just
