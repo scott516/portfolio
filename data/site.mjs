@@ -232,6 +232,7 @@ export const caseStudies = [
       ["Focus", "Engagement, activation, retention"],
       ["Surface", "App (iOS & Android)"],
       ["Timeline", "2025"],
+      ["Released", "13 October 2025"],
       ["Role", "Product Design (lead)"],
     ],
     sections: [
