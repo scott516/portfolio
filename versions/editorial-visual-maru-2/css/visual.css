@@ -37,10 +37,10 @@
 }
 .hero__screen {
   position: relative;
+  /* exactly the window's height, however short: "lucia" always sits on the
+     bottom edge. If the window is too short for it to clear the intro and the
+     phone, it slides under them and fades out (see .hero__art--first) */
   height: 100vh; height: 100svh;
-  /* tall lettering: grow the screen so the word starts below the intro
-     (name plus bio, about twelve lines) instead of running into the text */
-  min-height: max(480px, calc(var(--top) + 2.6em + 17 * var(--fs-ui) + var(--word-h) + var(--m)));
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -84,6 +84,14 @@
   line-height: 0;
 }
 .hero__art--first { padding-bottom: var(--m); }
+/* As "lucia" runs up under the intro and the phone, it fades from blue to an
+   off-white. js/editorial.js sets --fade from 0 (clear of both) to 1 (well under). */
+@supports (color: color-mix(in oklab, red, blue)) {
+  .hero__art--first {
+    --fade: 0;
+    color: color-mix(in oklab, #171bdd, #f6f6f4 calc(var(--fade) * 100%));
+  }
+}
 .hero__art svg { display: block; width: 100%; height: auto; overflow: visible; }
 
 /* on phones the intro runs under the header and the phone follows it */

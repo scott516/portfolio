@@ -56,6 +56,31 @@
     r.addEventListener("focusin", function () { activate(i); });
   });
 
+  /* ------------- fade the giant name as it runs under the intro and phone */
+  // --fade on .hero__art--first goes from 0, while "lucia" is clear of both,
+  // to 1 once its top is well past the lower of the two (by 35% of its height).
+  // Only the window's size changes this; scrolling moves everything together.
+  var nameArt = document.querySelector(".hero__art--first");
+  var nameSvg = nameArt && nameArt.querySelector("svg");
+  if (nameSvg) {
+    var heroIntro = document.querySelector(".hero__intro");
+    var heroTile = document.querySelector(".hero__tile");
+    var fadeName = function () {
+      var a = nameSvg.getBoundingClientRect(), lowest = -Infinity;
+      [heroIntro, heroTile].forEach(function (el) {
+        if (!el) return;
+        var r = el.getBoundingClientRect();
+        if (r.height) lowest = Math.max(lowest, r.bottom);
+      });
+      var t = Math.min(1, Math.max(0, (lowest - a.top) / Math.max(60, a.height * 0.35)));
+      nameArt.style.setProperty("--fade", t.toFixed(3));
+    };
+    fadeName();
+    window.addEventListener("resize", fadeName);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fadeName);
+    window.addEventListener("load", fadeName);
+  }
+
   /* --------------------------------------- split statements into lines */
   function split(el) {
     var text = el.getAttribute("data-text");
