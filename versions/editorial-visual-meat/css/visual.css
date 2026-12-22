@@ -84,8 +84,9 @@
   line-height: 0;
 }
 .hero__art--first { padding-bottom: var(--m); }
-/* As "lucia" runs up under the intro and the phone, it fades from blue to an
-   off-white. js/editorial.js sets --fade from 0 (clear of both) to 1 (well under). */
+/* As "lucia" runs up under the intro text (on a short window), it fades from
+   blue to an off-white. js/editorial.js sets --fade from 0 (clear of the
+   text, full blue) to 1 (well under it). */
 @supports (color: color-mix(in oklab, red, blue)) {
   .hero__art--first {
     --fade: 0;

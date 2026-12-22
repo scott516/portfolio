@@ -98,8 +98,8 @@ the text colour set in `css/visual.css` (poster blue, #171bdd). If "lucia" is
 too tall to leave the phone at least 42% of the screen, the phone floats over
 the top of the letters. The first screen is always exactly the window's height, so "lucia"
 sits on the bottom edge at any height; when a short window pushes it up under
-the intro and the phone, it fades from blue to off-white (#f6f6f4) in step with
-how far it runs under them (js/editorial.js sets --fade).
+the intro text, it fades from blue to off-white (#f6f6f4) in step with how far
+it runs under it (the phone overlapping it doesn't count) (js/editorial.js sets --fade).
 
 **Name versions** — the same page with different lettering, each in its own
 folder (only its `assets/name-lucia.svg` differs; listed in `NAME_VERSIONS` in
