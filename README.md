@@ -115,6 +115,8 @@ folder (only its `assets/name-lucia.svg` differs; listed in `NAME_VERSIONS` in
 | 5 | `versions/editorial-visual-meat/` | Meat (HVNTER) — capitals traced from a specimen image |
 | 6 | `versions/editorial-visual-odd/` | Odd Font (Odd Hyphen Studio) — capitals traced from a specimen image |
 | 7 | `versions/editorial-visual-maru-2/` | GT Maru — "Lucia" as set in Figma (capital L), exported from Figma as outlines |
+| 8 | `versions/editorial-visual-poster-lucia/` | City-poster font (unnamed, ©2025) — "Lucia" traced from an image, with the leaning L alternate from its character sheet |
+| 9 | `versions/editorial-visual-poster-lucia-scott/` | Same font — "Lucia Scott" on one line, with the leaning L and the larger S alternates |
 
 Abra, Djore, Ashcroft and GT Maru are commercial fonts (Ashcroft and GT Maru were
 only available as trials), so each version uses the closest free font, set as

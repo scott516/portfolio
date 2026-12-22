@@ -1,0 +1,246 @@
+/* ==========================================================================
+   Editorial — visual variant
+   Loaded after editorial.css. Replaces the numbered work index with large
+   visual case-study cards: a two-line title (condensed sans name, condensed
+   serif result) over a wide panel of phone screens.
+   Fonts: Oswald 600 and Instrument Serif, both SIL OFL (see fonts/*-OFL.txt).
+   ========================================================================== */
+
+@font-face {
+  font-family: "Oswald";
+  src: url("../fonts/oswald-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../fonts/instrument-serif.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   Hero — the name is hand lettering (assets/name-*.svg, inlined at build).
+   The first screen is the phone over "lucia", edge to edge at the bottom;
+   "scott", also edge to edge, sits straight under it, just below the fold.
+   ========================================================================== */
+.vh {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.hero--poster {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+.hero__screen {
+  position: relative;
+  /* exactly the window's height, however short: "lucia" always sits on the
+     bottom edge. If the window is too short for it to clear the intro and the
+     phone, it slides under them and fades out (see .hero__art--first) */
+  height: 100vh; height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  /* how tall "lucia" is at full width (--r1 = its width ÷ height, set by the build) */
+  --word-h: calc((100vw - 2 * var(--m)) / var(--r1, 4.7));
+  --stage-top: calc(var(--top) + 2.6em);   /* clear the header nav */
+}
+/* The intro is a narrow column at the top left, lined up under "Index" and three
+   of the header's 15 columns wide. */
+.hero__intro {
+  position: absolute;
+  z-index: 2;
+  top: var(--stage-top);
+  left: var(--m);
+  width: max(200px, calc((100vw - 2 * var(--m) - 14 * var(--g)) / 5 + 2 * var(--g)));
+  font: 400 var(--fs-ui)/1.35 var(--sans);
+  letter-spacing: -.005em;
+  scroll-margin-top: var(--stage-top);   /* "About" lands at the very top */
+}
+.hero__intro-name { font-weight: 700; margin-bottom: .5em; }
+/* The phone sits in the space above "lucia". When the word is so tall that the
+   space drops under 42% of the screen, the phone keeps that much room and
+   floats over the top of the letters instead. */
+.hero__stage {
+  position: absolute;
+  left: 0; right: 0;
+  top: var(--stage-top);
+  bottom: min(calc(var(--word-h) + var(--m) + 3vh), calc(100% - var(--stage-top) - 42%));
+  z-index: 1;
+  container-type: size;
+}
+.hero--poster .hero__tile {
+  width: min(max(200px, 18.31vw), 66cqh);
+  min-width: 0;
+  transform: translate(-50%, -50%);
+  background: none;   /* just the phone, no box */
+}
+.hero__art {
+  padding: 0 var(--m);
+  color: #171bdd;     /* poster blue */
+  line-height: 0;
+}
+.hero__art--first { padding-bottom: var(--m); }
+/* As "lucia" runs up under the intro text (on a short window), it fades from
+   blue to an off-white. js/editorial.js sets --fade from 0 (clear of the
+   text, full blue) to 1 (well under it). */
+@supports (color: color-mix(in oklab, red, blue)) {
+  .hero__art--first {
+    --fade: 0;
+    color: color-mix(in oklab, #171bdd, #f6f6f4 calc(var(--fade) * 100%));
+  }
+}
+.hero__art svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* on phones the intro runs under the header and the phone follows it */
+@media (max-width: 680px) {
+  .hero__screen { height: auto; min-height: 100svh; }
+  .hero__intro {
+    position: static;
+    width: auto;
+    max-width: 34em;
+    padding: var(--stage-top) var(--m) 0;
+    font-size: 15px;
+    scroll-margin-top: 0;
+  }
+  .hero__stage {
+    position: relative;
+    top: auto; bottom: auto;
+    flex: 1 0 320px;
+    margin: 2vh 0;
+  }
+}
+@media (max-width: 760px) {
+  /* editorial.css scales the nav with the width, far too big on a narrow
+     window or small tablet, so cap it */
+  :root { --fs-ui: clamp(14px, 3.73vw, 16px); }
+  .hero--poster .hero__tile { width: min(53.07vw, 66cqh); }
+}
+
+:root {
+  --vc-card: #fff;
+  --vc-panel: #efeeeb;
+  --vc-r: max(22px, 2.08vw);      /* card radius   */
+  --vc-in: max(6px, .42vw);       /* panel inset   */
+  --vc-pad: max(18px, 2.08vw);    /* title padding */
+  --vc-title: clamp(26px, 2.92vw, 64px);
+}
+
+/* the cards start straight under "lucia" (the label above them is visually
+   hidden; the gap is the name's own bottom padding) */
+.work--cards {
+  display: block;
+  min-height: 0;
+  padding-top: 0;
+  scroll-margin-top: calc(var(--top) + 2.6em);   /* the "Work" link lands the cards under the nav */
+}
+
+.vc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: max(10px, .83vw);
+}
+
+.vc { position: relative; }
+.vc__a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--vc-in);
+  border-radius: var(--vc-r);
+  background: var(--vc-card);
+  color: var(--c);
+}
+.vc__a:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
+
+/* title */
+.vc__t {
+  padding: calc(var(--vc-pad) * 1.2) calc(var(--vc-pad) * 3) var(--vc-pad) var(--vc-pad);
+  font-size: var(--vc-title);
+  line-height: .9;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.vc__t1 {
+  display: block;
+  font-family: "Oswald", var(--sans);
+  font-weight: 600;
+  letter-spacing: -.012em;
+}
+.vc__t2 {
+  display: block;
+  font-family: "Instrument Serif", var(--serif);
+  font-weight: 400;
+  letter-spacing: -.01em;
+}
+
+/* number, swapped for an arrow on hover */
+.vc__n, .vc__go {
+  position: absolute;
+  top: calc(var(--vc-pad) * 1.2 + var(--vc-in));
+  right: calc(var(--vc-pad) + var(--vc-in));
+  font: 700 var(--fs-ui)/1.16 var(--sans);
+  letter-spacing: -.01em;
+  transition: opacity .3s, transform .5s var(--ease);
+}
+.vc__n { color: var(--a); }
+.vc__go { opacity: 0; transform: translate(-6px, 6px); }
+.vc__go .ico { width: max(14px, 1.1vw); height: max(14px, 1.1vw); }
+.vc__a:hover .vc__n, .vc__a:focus-visible .vc__n { opacity: 0; }
+.vc__a:hover .vc__go, .vc__a:focus-visible .vc__go { opacity: 1; transform: none; }
+
+/* media panel — a 720×540 stage scaled to the panel's width by js/editorial.js */
+.vc__media {
+  --k: .9;
+  position: relative;
+  margin-top: auto;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: calc(var(--vc-r) - var(--vc-in));
+  background: var(--vc-panel);
+}
+.vstage {
+  position: absolute; left: 0; top: 0;
+  width: 720px; height: 540px;
+  transform: scale(var(--k));
+  transform-origin: 0 0;
+}
+.vstage .phone {
+  position: absolute;
+  --pw: 216px;
+  transition: transform .8s var(--ease);
+}
+
+/* trio — three phones, the outer two cropped by the panel edges */
+.vstage--trio .phone:nth-child(1) { --pw: 196px; left: -64px; top: 67px; }
+.vstage--trio .phone:nth-child(2) { left: 252px; top: 47px; z-index: 2; }
+.vstage--trio .phone:nth-child(3) { --pw: 196px; left: 588px; top: 67px; }
+
+/* pair — two phones side by side, stepped */
+.vstage--pair .phone:nth-child(1) { left: 132px; top: 70px; }
+.vstage--pair .phone:nth-child(2) { left: 372px; top: 24px; }
+
+/* hover: the screens lift, the centre one most */
+.vc__a:hover .vstage .phone { transform: translateY(-10px); }
+.vc__a:hover .vstage--trio .phone:nth-child(2) { transform: translateY(-18px); }
+.vc__a:hover .vstage .phone:nth-child(2) { transition-delay: .04s; }
+.vc__a:hover .vstage .phone:nth-child(3) { transition-delay: .08s; }
+
+/* reveal on scroll */
+.js .vc[data-reveal] { transition: opacity 1s var(--ease), transform 1s var(--ease); }
+.js .vc[data-reveal]:not(.is-in) { opacity: 0; transform: translateY(40px); }
+
+/* one card per row on tablets and phones */
+@media (max-width: 900px) {
+  .vc-grid { grid-template-columns: minmax(0, 1fr); }
+  :root { --vc-title: clamp(26px, 6.4vw, 56px); --vc-pad: max(18px, 3.2vw); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vstage .phone, .vc__n, .vc__go { transition: none; }
+  .vc__a:hover .vstage .phone { transform: none; }
+}

@@ -49,6 +49,8 @@ export const NAME_VERSIONS = [
   { dir: "editorial-visual-meat", label: "5 · Meat", note: "Meat by HVNTER, capitals traced from a specimen." },
   { dir: "editorial-visual-odd", label: "6 · Odd", note: "Odd Font by Odd Hyphen Studio, capitals traced from a specimen." },
   { dir: "editorial-visual-maru-2", label: "7 · GT Maru 2", note: "GT Maru, \"Lucia\" as set in Figma (capital L), exported as outlines." },
+  { dir: "editorial-visual-poster-lucia", label: "8 · City poster — Lucia", note: "City-poster font, \"Lucia\" traced from your image, leaning L from the character sheet." },
+  { dir: "editorial-visual-poster-lucia-scott", label: "9 · City poster — Lucia Scott", note: "City-poster font, \"Lucia Scott\" on one line, leaning L and the larger S from the character sheet." },
 ];
 const VISUAL = join(ROOT, "versions", "editorial-visual");
 

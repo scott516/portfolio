@@ -73,7 +73,9 @@
         var r = el.getBoundingClientRect();
         if (r.height) lowest = Math.max(lowest, r.bottom);
       });
-      var t = Math.min(1, Math.max(0, (lowest - a.top) / Math.max(60, a.height * 0.35)));
+      // a light touch (up to 24px, e.g. a tall first letter grazing the last
+      // line) still counts as clear, so the name stays full blue
+      var t = Math.min(1, Math.max(0, (lowest - 24 - a.top) / Math.max(60, a.height * 0.35)));
       nameArt.style.setProperty("--fade", t.toFixed(3));
     };
     fadeName();

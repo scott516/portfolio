@@ -50,6 +50,8 @@ async function buildVersionsPage() {
     swatchCard({ label: "Editorial — Visual · 5 Meat", accent: "#171bdd", note: "Meat by HVNTER, capitals traced from a specimen.", href: "versions/editorial-visual-meat/index.html" }),
     swatchCard({ label: "Editorial — Visual · 6 Odd", accent: "#171bdd", note: "Odd Font by Odd Hyphen Studio, capitals traced from a specimen.", href: "versions/editorial-visual-odd/index.html" }),
     swatchCard({ label: "Editorial — Visual · 7 GT Maru 2", accent: "#171bdd", note: "GT Maru, \"Lucia\" as set in Figma (capital L), exported as outlines.", href: "versions/editorial-visual-maru-2/index.html" }),
+    swatchCard({ label: "Editorial — Visual · 8 · City poster — Lucia", accent: "#171bdd", note: "City-poster font, \"Lucia\" traced from your image, leaning L from the character sheet.", href: "versions/editorial-visual-poster-lucia/index.html" }),
+    swatchCard({ label: "Editorial — Visual · 9 · City poster — Lucia Scott", accent: "#171bdd", note: "City-poster font, \"Lucia Scott\" on one line, leaning L and the larger S from the character sheet.", href: "versions/editorial-visual-poster-lucia-scott/index.html" }),
   ].join("\n      ");
 
   const html = `<!doctype html>
