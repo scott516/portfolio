@@ -48,6 +48,7 @@ export const NAME_VERSIONS = [
   { dir: "editorial-visual-maru", label: "4 · GT Maru", note: "GT Maru Mega (stand-in: Bagel Fat One), capitals." },
   { dir: "editorial-visual-meat", label: "5 · Meat", note: "Meat by HVNTER, capitals traced from a specimen." },
   { dir: "editorial-visual-odd", label: "6 · Odd", note: "Odd Font by Odd Hyphen Studio, capitals traced from a specimen." },
+  { dir: "editorial-visual-maru-2", label: "7 · GT Maru 2", note: "GT Maru, \"Lucia\" as set in Figma (capital L), exported as outlines." },
 ];
 const VISUAL = join(ROOT, "versions", "editorial-visual");
 

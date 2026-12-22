@@ -111,6 +111,7 @@ folder (only its `assets/name-lucia.svg` differs; listed in `NAME_VERSIONS` in
 | 4 | `versions/editorial-visual-maru/` | GT Maru Mega — stand-in Bagel Fat One (OFL), capitals |
 | 5 | `versions/editorial-visual-meat/` | Meat (HVNTER) — capitals traced from a specimen image |
 | 6 | `versions/editorial-visual-odd/` | Odd Font (Odd Hyphen Studio) — capitals traced from a specimen image |
+| 7 | `versions/editorial-visual-maru-2/` | GT Maru — "Lucia" as set in Figma (capital L), exported from Figma as outlines |
 
 Abra, Djore, Ashcroft and GT Maru are commercial fonts (Ashcroft and GT Maru were
 only available as trials), so each version uses the closest free font, set as
