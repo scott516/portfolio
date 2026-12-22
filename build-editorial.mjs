@@ -74,7 +74,7 @@ const copy = {
     "London-based product designer with 5+ years’ experience owning complex B2C " +
     "products end-to-end across native mobile and web. AI-forward and data-driven, " +
     "working closely with product and engineering to ship measurable impact. " +
-    "Currently Senior Product Designer at VoucherCodes, part of Ziff Davis.",
+    "Currently leading the app design at VoucherCodes, part of Ziff Davis.",
   contact:
     "Available for senior product design roles. If you're building something " +
     "people use every day, I'd love to hear about it.",
