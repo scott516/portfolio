@@ -6,7 +6,7 @@
 import { writeFile, mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { site, caseStudies } from "./data/site.mjs";
+import { site, caseStudies, redirects } from "./data/site.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 
@@ -426,6 +426,27 @@ function renderCase(cs, prev, next, extraCss = []) {
 </html>`;
 }
 
+/* ------------------------------------------------------- redirect pages */
+// A tiny page left at the address of a merged or renamed case study, so links
+// that were already shared still land on the right page.
+export function redirectPage(to, title) {
+  const href = `${to}.html`;
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>${esc(title)}</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="${href}">
+  <meta http-equiv="refresh" content="0; url=${href}">
+</head>
+<body>
+  <p>This case study has moved: <a href="${href}">${esc(title)}</a>.</p>
+</body>
+</html>
+`;
+}
+
 /* -------------------------------------------------------------------- run */
 // outDir: where to write index.html + work/*.html (defaults to the repo root).
 // accent: optional hex override for the --red token (the site's sole
@@ -450,6 +471,10 @@ export async function build({ outDir = ROOT, accent } = {}) {
       renderCase(caseStudies[i], prev, next, extraCss),
       "utf8"
     );
+  }
+  for (const [from, to] of Object.entries(redirects)) {
+    const target = caseStudies.find((c) => c.slug === to);
+    await writeFile(join(outDir, "work", `${from}.html`), redirectPage(to, target.title), "utf8");
   }
   console.log(`Built ${outDir}: index.html + ${caseStudies.length} case study pages.`);
 }

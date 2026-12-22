@@ -30,29 +30,36 @@ export const site = {
   },
 };
 
+// Case studies that were merged or renamed: old slug -> current slug. The builds
+// write a small redirect page at each old address so shared links keep working.
+export const redirects = {
+  "push-optins-onboarding": "app-onboarding",
+  "onboarding-personalisation": "app-onboarding",
+};
+
 // Ordered exactly as listed in the case-study index.
 // layout: "full" cards carry device mockups; "half" cards pair up as text tiles.
 export const caseStudies = [
   {
-    slug: "onboarding-personalisation",
+    slug: "app-onboarding",
     layout: "full",
     mockup: "favourites",
-    title: "Rebuilding app onboarding around personalisation: +38% push opt-ins",
+    title: "Transforming app onboarding: +117% YoY push opt-ins, then a personalised rebuild",
     cardDescription:
-      "A ground-up rebuild of app onboarding — from a 3-slide intro to a personalised 7+ screen flow that captures favourite brands and asks for push with proof.",
-    subtitle: "Trading raw completion for better-qualified users — and winning where it matters",
+      "Two rounds on app onboarding: a data-led optimisation that removed a screen leaking users, then a ground-up rebuild around personalisation that asks for push with proof.",
+    subtitle: "Fix what's there, then rebuild — with every screen earning its place",
     summary:
-      "A ground-up redesign of the VoucherCodes app onboarding — from a short 3-slide intro to a " +
-      "personalised 7+ screen flow — that lifted push opt-ins from 29% to 40% of installs, grew the " +
-      "7-day clickout rate of users who complete it by 50%, and now captures favourite brands for 61% " +
-      "of new installs. A follow-up iteration, letting returning users sign in mid-flow, then lifted " +
-      "progression through the sign-up step from 83.6% to 86.8%.",
-    heroMetric: { value: "+38%", label: "Push opt-ins — 29% → 40% of installs" },
+      "Two rounds of work on the VoucherCodes app onboarding. First, a data-led optimisation — sharper " +
+      "copy, then removing a screen that was leaking users — lifted push opt-ins 117% year on year. Then a " +
+      "ground-up rebuild into a personalised 7+ screen flow took push opt-ins from 29% to 40% of installs, " +
+      "grew the 7-day clickout rate of users who complete it by 50%, and now captures favourite brands for " +
+      "61% of new installs.",
+    heroMetric: { value: "+117%", label: "YoY push opt-ins — then 29% → 40% of installs after the rebuild" },
     overview: [
-      ["Initiative", "App onboarding redesign — new first-run experience"],
-      ["Partners", "Alex Dernie + the Installables squad (engineering, QA, data)"],
-      ["Surfaces", "App — iOS & Android"],
-      ["Timeline", "Designed late 2025 · launched May 2026 · iterated Jul–Sep 2026"],
+      ["Initiative", "App onboarding — optimisation, then a personalised rebuild"],
+      ["Partners", "CRM team (optimisation); Alex Dernie + the Installables squad — engineering, QA, data (rebuild)"],
+      ["Surfaces", "App — iOS & Android (plus web onboarding in the first round)"],
+      ["Timeline", "Optimised Jul–Nov 2025 · rebuilt and launched May 2026 · iterated Jul–Sep 2026"],
       ["Role", "Product Design"],
     ],
     sections: [
@@ -60,35 +67,59 @@ export const caseStudies = [
         title: "Problem",
         accent: "orange",
         paras: [
-          "Onboarding is the one flow every new user sees, and it sets up everything that follows: whether they trust us, whether they let us notify them, and whether they ever click out. Our old onboarding — a short 3-slide intro — was leaving value on the table.",
+          "Onboarding is the one flow every new user sees, and it sets up everything that follows: whether they trust us, whether they let us notify them, and whether they ever click out. Push notifications are one of our most valuable retention levers, but opt-ins during onboarding were underperforming — and the flow itself, a short 3-slide intro, was leaving value on the table.",
         ],
         bullets: [
+          "Copy wasn't landing. The DealFinder install screen — the gateway to push opt-ins — didn't connect with user intent at that moment in the flow.",
+          "A hidden leak. 25% of users who tapped through to set up DealFinder never came back to finish onboarding.",
           "It didn't earn trust. We had a strong Trustpilot score and a large, active user base, but onboarding showed neither.",
-          "It knew nothing about the user. It captured no signal about which brands or categories people cared about, so nothing could be tailored from the first session.",
-          "It asked for permission cold. The push prompt relied on copy alone, with nothing to show users what they'd be opting in to.",
+          "It knew nothing about the user. It captured no signal about which brands or categories people cared about, so the push prompt had nothing relevant to show and nothing could be tailored from the first session.",
           "VIP was a form, not a value exchange. Sign-up didn't make a strong enough case for what members actually get.",
-          "It optimised for the wrong thing. A short flow kept completion high (73% of installs), but completion alone didn't tell us whether we were activating the right users.",
         ],
         closer:
-          "The underlying question: could a longer, more personal onboarding bring in better users — even if fewer people reached the end? It built directly on an earlier win where removing a screen lifted push opt-ins; this time the job was to rebuild the whole flow, with every screen earning its place.",
+          "We tackled it in two rounds. First, fix what was there — question every screen and let behaviour, not opinion, guide the design. Then rebuild the whole flow around personalisation, with every screen earning its place.",
       },
       {
-        title: "Process",
+        title: "First, optimise",
         accent: "blue",
+        paras: [
+          "July–November 2025: make the existing flow work harder, with CRM on copy and Snowplow data showing us where users were falling out.",
+        ],
+        subsections: [
+          { h: "Rewrite the copy (July)", p: "Partnered closely with CRM to rewrite the DealFinder install screen — from a generic 'stay informed' framing to a benefit-led, urgency-driven message tied directly to deals. Result within 5 days: +57% opt-in rate." },
+          { h: "Audit the behaviour (Aug–Oct)", p: "With Snowplow in place, we could look at onboarding with proper attribution for the first time — and found that 25% of users who clicked into DealFinder setup never returned. The screen wasn't just underperforming on opt-ins; it was costing us users." },
+          { h: "Remove the screen (Nov)", p: "Rather than keep optimising a screen that was creating drop-off, we removed it from onboarding and surfaced DealFinder later, in a more contextually relevant moment — validated against year-on-year data so we knew push opt-ins wouldn't suffer." },
+        ],
+        table: {
+          head: ["Metric", "Impact"],
+          rows: [
+            ["Opt-ins from the copy change (5 days)", "+57%"],
+            ["Overall push opt-in lift (combined changes)", "+15%"],
+            ["Year-on-year push opt-in rate", "+117%"],
+          ],
+        },
+        closer:
+          "The biggest win came from deleting a screen, not designing one — and Snowplow-enabled year-on-year comparisons became the baseline for judging every onboarding change after it, including the rebuild.",
+      },
+      {
+        title: "Then, rebuild",
+        accent: "blue",
+        paras: [
+          "Late 2025–May 2026: with the leak fixed, the bigger question was whether a longer, more personal onboarding could bring in better users — even if fewer people reached the end.",
+        ],
         subsections: [
           { h: "Make the first three screens earn the next tap", p: "The opening screens had one job: convince users the app is worth setting up. A landing carousel of top brands and products ('The UK's top savings are waiting'), a pain-point screen that empathises before it sells, and a trust-building screen — an inverse waterfall of real Trustpilot reviews plus the number of shoppers saving every month." },
           { h: "Personalise before asking for anything", p: "Rather than requesting permissions up front, we asked users what they're into. Categories and brands were combined into a single 'Your favourites' screen on a flexible grid, with a minimum of three picks: the CTA counts down ('Pick 3 more to continue') until the user commits enough signal to personalise. A bottom overlay indexes everything favourited and expands to edit in place, and a 'Most popular brands' module favourites a bundle in one tap." },
           { h: "Ask for push with proof, not promises", p: "The push opt-in screen was placed after favourites on purpose. A brief 'Building your personalised VoucherCodes experience…' loader signals we're building something for them, then an auto-playing carousel 'dangles the offers' from the brands they've just favourited under 'Never miss a deal' — so saying yes feels like a benefit, not a cost." },
           { h: "Reframe VIP sign-up as a value exchange", p: "'Why become a VIP?' leads with what members get — gift cards for their usual shops, tailored offers, exclusive prizes — then shows how much members earn each month with a top offer as proof. If someone who has picked favourites tries to skip, an overlay warns their preferences won't be saved ('Lose your personalised offers?'). Every step after the opening screens has a skip route, so no one gets trapped." },
           { h: "Ship it, then watch it closely", p: "Launched in May 2026 to 100% of iOS and Android users. With Mixpanel wired into our Claude Code setup for product and design work, we could monitor the rollout closely, catch edge-case teething issues quickly, and see where the flow needed work." },
-          { h: "Iterate on the drop-off", p: "The data surfaced a leak at sign-up — existing account holders who wanted to sign in, not sign up, were churning and losing the preferences they'd just picked. I owned this iteration as product owner, signposting the single 'Continue with your email' entry point our move to Ory had unlocked, right where they were getting stuck." },
         ],
       },
       {
         title: "Outcome",
         accent: "green",
         paras: [
-          "Live with 100% of iOS and Android users since May 2026. The longer flow deliberately traded raw completion for better-qualified users — and that trade paid off where it matters.",
+          "The rebuild has been live with 100% of iOS and Android users since May 2026. The longer flow deliberately traded raw completion for better-qualified users — and that trade paid off where it matters.",
         ],
         table: {
           head: ["Metric", "Before → After", "Impact"],
@@ -101,6 +132,7 @@ export const caseStudies = [
           ],
         },
         bullets: [
+          "68% of users who reach the push screen opt in — level with the top 10% of retail apps in Airship's 2025 benchmarks (63.9% on iPhone, 69.9% on Android), against a retail median of 43.5% and 50%.",
           "61% of new installs now favourite a merchant during onboarding; 25% select a category interest; 5% sign up as VIP in the flow.",
           "The share of users with favourites — and the average number of favourites per user — both hit all-time highs.",
         ],
@@ -111,7 +143,7 @@ export const caseStudies = [
         title: "Iteration",
         accent: "purple",
         paras: [
-          "A number of users reaching 'Why become a VIP?' were existing account holders trying to sign in, not sign up — and with no obvious way in, they churned, losing the preferences they'd just picked. Three targeted changes signposted our single 'Continue with your email' entry point: a sign-in button in the VIP header, another on the skip overlay, and clearer overlay buttons ('Save my preferences' / 'Delete my preferences') that make the consequence of skipping explicit.",
+          "A number of users reaching 'Why become a VIP?' were existing account holders trying to sign in, not sign up — and with no obvious way in, they churned, losing the preferences they'd just picked. I owned this iteration as product owner: three targeted changes signposted the single 'Continue with your email' entry point our move to Ory had unlocked — a sign-in button in the VIP header, another on the skip overlay, and clearer overlay buttons ('Save my preferences' / 'Delete my preferences') that make the consequence of skipping explicit.",
         ],
         table: {
           head: ["Metric", "Before → After", "Change"],
@@ -127,10 +159,11 @@ export const caseStudies = [
       },
     ],
     reflections: [
-      "My last onboarding win came from removing a screen; this one came from adding them. That's not a contradiction — the test both times was whether each screen earns its place. Here, every screen either builds trust, captures signal, or asks for something with proof in hand.",
-      "Sequencing was the real design decision. Putting push opt-in after favourites meant we could ask with relevant offers already on screen — and a 68% opt-in rate on that screen is the clearest evidence it worked.",
+      "The best opt-in rate is one users actually want to give. The first round proved it with copy that spoke to intent; the rebuild proved it with sequencing — asking for push after favourites, with relevant offers already on screen, earned a 68% opt-in rate on that screen.",
+      "My first onboarding win came from removing a screen; the second came from adding them. That's not a contradiction — the test both times was whether each screen earns its place.",
       "Letting completion fall from 73% to 43% was uncomfortable, and I won't pretend the dip in overall clickouts doesn't matter. But completion was never the goal: users who finish now click out at 51%, and the next job is keeping that quality while losing fewer people along the way.",
       "Drop-off isn't always disinterest. Some of the people leaving at sign-up were existing account holders with no obvious way in — a couple of well-placed sign-in buttons now let 4.3% through with their preferences intact.",
+      "Data and partnership were the force multipliers: Snowplow made the 25% leak visible, Mixpanel let us read the rebuild within days, and CRM, Alex and the Installables squad kept design, copy and engineering moving together.",
     ],
   },
   {
@@ -426,73 +459,6 @@ export const caseStudies = [
       "The strongest decision was treating Stories as a system from day one — coin, viewer, template, handover — which is why it scaled off the design team instead of depending on it.",
       "Coin position behaving like a merchandising lever turned a visual decision into a commercial one, and handed Commercials something to negotiate with.",
       "Producing weekly assets myself for months wasn't glamorous, but it kept the feature performing long enough to prove itself — and taught us how to design the admin tool properly.",
-    ],
-  },
-
-  {
-    slug: "push-optins-onboarding",
-    layout: "full",
-    mockup: "onboarding",
-    title: "Lifting push opt-ins +117% YoY through onboarding optimisation",
-    cardDescription:
-      "A data-driven onboarding iteration that questioned every assumption — and let behaviour, not opinion, guide the design.",
-    subtitle: "Sometimes the most impactful design decision is removing a screen",
-    summary:
-      "A data-driven onboarding iteration that lifted push notification opt-ins by 15% overall and " +
-      "117% year-on-year, by questioning assumptions and letting behaviour guide the design.",
-    heroMetric: { value: "+117%", label: "YoY push opt-in rate" },
-    overview: [
-      ["Initiative", "Onboarding optimisation — DealFinder push opt-in"],
-      ["Partners", "CRM team"],
-      ["Surfaces", "App & Web onboarding"],
-      ["Timeline", "July 2025 – November 2025"],
-      ["Role", "Product Design"],
-    ],
-    sections: [
-      {
-        title: "Problem",
-        accent: "orange",
-        paras: [
-          "Push notifications are one of our most valuable retention levers, but opt-in rates during onboarding were underperforming. The DealFinder install screen — the gateway to push opt-ins — had a clear friction point.",
-        ],
-        bullets: [
-          "Copy wasn't landing. The value proposition didn't connect strongly enough with user intent at that moment in the flow.",
-          "Drop-off was invisible. Without historical behavioural data, we couldn't see where users fell out or benchmark year-on-year.",
-          "A hidden leak. 25% of users who tapped through to set up DealFinder never came back to complete onboarding.",
-        ],
-        closer: "The underlying question: was this screen actually earning its place in the flow?",
-      },
-      {
-        title: "Process",
-        accent: "blue",
-        subsections: [
-          { h: "Copy iteration (July)", p: "Partnered closely with CRM to rewrite the install screen copy — from a generic 'stay informed' framing to a benefit-led, urgency-driven message tied directly to deals. Result within 5 days: +57% opt-in rate." },
-          { h: "Behavioural audit (Aug–Oct)", p: "With Snowplow in place, we could look at onboarding with proper attribution for the first time — and found that 25% of users who clicked into DealFinder setup never returned. That reframed the problem entirely." },
-          { h: "Remove the screen entirely (Nov)", p: "Rather than keep optimising a screen that was creating drop-off, we removed it from onboarding and surfaced DealFinder later, in a more contextually relevant moment — validated against year-on-year data." },
-        ],
-      },
-      {
-        title: "Outcome",
-        accent: "green",
-        table: {
-          head: ["Metric", "Impact"],
-          rows: [
-            ["Opt-ins from copy change (5 days)", "+57%"],
-            ["Overall push opt-in lift (combined)", "+15%"],
-            ["Year-on-year push opt-in rate", "+117%"],
-          ],
-        },
-        bullets: [
-          "A more data-driven onboarding practice — Snowplow-enabled YoY comparisons are now the baseline for evaluating changes.",
-          "A sharper editorial bar — CRM and design moving together on copy proved how much leverage a few words carry.",
-          "Permission to remove, not just add — the biggest win came from deleting a screen, a pattern now applied elsewhere.",
-        ],
-      },
-    ],
-    reflections: [
-      "The best opt-in rate is one users actually want to give. Copy that speaks to intent beats copy that speaks about features.",
-      "Sometimes the most impactful design decision is removing a screen — only visible once we finally had the data to see the 25% drop-off.",
-      "Close partnership with CRM was the force multiplier: design and copy moving together, backed by analytics.",
     ],
   },
 

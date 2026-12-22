@@ -21,8 +21,8 @@ import { writeFile, mkdir, copyFile, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
-import { site, caseStudies } from "./data/site.mjs";
-import { phoneScreen } from "./build.mjs";
+import { site, caseStudies, redirects } from "./data/site.mjs";
+import { phoneScreen, redirectPage } from "./build.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const EDITORIAL = join(ROOT, "versions", "editorial");
@@ -81,12 +81,11 @@ const copy = {
 // Short labels for the work index. Any case study missing here falls back to
 // the part of its title before the colon, and its hero metric.
 const short = {
-  "onboarding-personalisation": { name: "Onboarding Personalisation", impact: "+38% push opt-ins" },
+  "app-onboarding": { name: "App Onboarding", impact: "+117% push opt-ins" },
   "product-deals": { name: "Product Deals", impact: "0→1 deal surface" },
   "merchant-offer-redesign": { name: "Merchant & Offer Redesign", impact: "+14.2% YoY revenue" },
   "profile-completion": { name: "Profile Completion", impact: "+447% completions" },
   stories: { name: "Stories", impact: "+230% clickouts" },
-  "push-optins-onboarding": { name: "Push Opt-in Onboarding", impact: "+117% push opt-ins" },
   "loyalty-rewards": { name: "Loyalty Rewards", impact: "Tracker & wallet redesign" },
   "app-strategy-facilitation": { name: "App Strategy Workshops", impact: "21 stakeholders aligned" },
   "design-systems-nebula-gamora": { name: "Nebula & Gamora", impact: "2 design systems" },
@@ -494,6 +493,10 @@ export async function buildEditorial() {
     await writeFile(join(out, "index.html"), renderHome({ cards: v.cards, poster: v.poster, nameArt, ratio }), "utf8");
     for (let i = 0; i < caseStudies.length; i++) {
       await writeFile(join(out, "work", `${caseStudies[i].slug}.html`), renderCase(caseStudies[i], i), "utf8");
+    }
+    for (const [from, to] of Object.entries(redirects)) {
+      const target = caseStudies.find((c) => c.slug === to);
+      await writeFile(join(out, "work", `${from}.html`), redirectPage(to, target.title), "utf8");
     }
     console.log(`Built versions/${v.dir}/: index.html + ${caseStudies.length} case study pages.`);
   }
