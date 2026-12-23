@@ -227,7 +227,6 @@ function workCards(list) {
       return `<li class="vc" data-reveal>
           <a class="vc__a" href="work/${cs.slug}.html">
             <h3 class="vc__t"><span class="vc__t1">${esc(nameOf(cs))}</span><span class="vc__t2">${esc(impactOf(cs))}</span></h3>
-            <span class="vc__n" aria-hidden="true">${nn(i)}</span>
             <span class="vc__go" aria-hidden="true">${arrowNE}</span>
             <div class="vc__media" data-stage-w="${STAGE_W}" aria-hidden="true">
               <div class="vstage vstage--${comp}">${phones}</div>

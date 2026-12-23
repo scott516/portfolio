@@ -126,7 +126,7 @@
 :root {
   --vc-card: #fff;
   --vc-panel: #efeeeb;
-  --vc-r: max(22px, 2.08vw);      /* card radius   */
+  --vc-r: 0;                      /* square cards (no corners since 23 Dec) */
   --vc-in: max(6px, .42vw);       /* panel inset   */
   --vc-pad: max(18px, 2.08vw);    /* title padding */
   --vc-title: clamp(26px, 2.92vw, 64px);
@@ -181,8 +181,8 @@
   letter-spacing: 0;
 }
 
-/* number, swapped for an arrow on hover */
-.vc__n, .vc__go {
+/* an arrow appears on hover */
+.vc__go {
   position: absolute;
   top: calc(var(--vc-pad) * 1.2 + var(--vc-in));
   right: calc(var(--vc-pad) + var(--vc-in));
@@ -190,10 +190,8 @@
   letter-spacing: -.01em;
   transition: opacity .3s, transform .5s var(--ease);
 }
-.vc__n { color: var(--a); }
 .vc__go { opacity: 0; transform: translate(-6px, 6px); }
 .vc__go .ico { width: max(14px, 1.1vw); height: max(14px, 1.1vw); }
-.vc__a:hover .vc__n, .vc__a:focus-visible .vc__n { opacity: 0; }
 .vc__a:hover .vc__go, .vc__a:focus-visible .vc__go { opacity: 1; transform: none; }
 
 /* media panel — a 720×540 stage scaled to the panel's width by js/editorial.js */
@@ -203,7 +201,7 @@
   margin-top: auto;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: calc(var(--vc-r) - var(--vc-in));
+  border-radius: 0;
   background: var(--vc-panel);
 }
 .vstage {
@@ -244,6 +242,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vstage .phone, .vc__n, .vc__go { transition: none; }
+  .vstage .phone, .vc__go { transition: none; }
   .vc__a:hover .vstage .phone { transform: none; }
 }
