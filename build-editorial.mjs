@@ -164,8 +164,6 @@ function head({ title, description, base = "", cards = false, poster = false }) 
   <link rel="preload" href="${base}fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${base}css/mockups.css${bust("css/mockups.css")}">
   <link rel="stylesheet" href="${base}css/editorial.css${bust("css/editorial.css")}">${cards ? `
-  <link rel="preload" href="${base}fonts/oswald-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="${base}fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${base}css/visual.css${bust("css/visual.css")}">` : ""}
 </head>`;
 }
@@ -393,7 +391,7 @@ function renderSection(sec, i) {
     </section>`;
 }
 
-function renderCase(cs, list) {
+function renderCase(cs, list, { cards = false } = {}) {
   const i = list.indexOf(cs);
   const total = list.length;
   const prev = list[i - 1];
@@ -408,7 +406,7 @@ function renderCase(cs, list) {
 
   const overview = cs.overview.map(([k, v]) => kv(`${esc(k)}:`, esc(v))).join("\n      ");
 
-  return `${head({ title: `${cs.title} — ${site.name}`, description: cs.summary, base: "../" })}
+  return `${head({ title: `${cs.title} — ${site.name}`, description: cs.summary, base: "../", cards })}
 <body class="case">
   ${header("case")}
 
@@ -483,8 +481,7 @@ export async function buildEditorial() {
     }
     if (v.poster && out !== VISUAL) {
       // the visual design's own styles and card fonts
-      for (const f of ["css/visual.css", "fonts/oswald-600.woff2", "fonts/instrument-serif.woff2",
-        "fonts/Oswald-OFL.txt", "fonts/InstrumentSerif-OFL.txt"]) {
+      for (const f of ["css/visual.css", "fonts/cabin.woff2", "fonts/Cabin-OFL.txt"]) {
         await mkdir(dirname(join(out, f)), { recursive: true });
         await copyFile(join(VISUAL, f), join(out, f));
       }
@@ -504,7 +501,7 @@ export async function buildEditorial() {
     for (const cs of caseStudies) {
       // a case study that isn't featured still has a page, paged after the featured ones
       const list = !v.cards ? caseStudies : picked.includes(cs) ? picked : [...picked, cs];
-      await writeFile(join(out, "work", `${cs.slug}.html`), renderCase(cs, list), "utf8");
+      await writeFile(join(out, "work", `${cs.slug}.html`), renderCase(cs, list, { cards: v.cards }), "utf8");
     }
     for (const [from, to] of Object.entries(redirects)) {
       const target = caseStudies.find((c) => c.slug === to);

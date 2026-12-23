@@ -1,25 +1,28 @@
 /* ==========================================================================
    Editorial — visual variant
    Loaded after editorial.css. Replaces the numbered work index with large
-   visual case-study cards: a two-line title (condensed sans name, condensed
-   serif result) over a wide panel of phone screens.
-   Fonts: Oswald 600 and Instrument Serif, both SIL OFL (see fonts/*-OFL.txt).
+   visual case-study cards: a two-line title (bold name, light result) over a
+   wide panel of phone screens.
    ========================================================================== */
 
+/* All text is Gill Sans (since 23 Dec). It's a licensed Monotype face, so it
+   isn't hosted here: Macs and iPhones have it built in, and Windows has
+   "Gill Sans MT" with Microsoft Office. Everyone else gets Cabin (SIL OFL,
+   fonts/Cabin-OFL.txt), a free humanist sans in the same tradition. The phone
+   mock-ups keep their own UI font, since they show the app. */
 @font-face {
-  font-family: "Oswald";
-  src: url("../fonts/oswald-600.woff2") format("woff2");
-  font-weight: 600;
+  font-family: "Cabin";
+  src: url("../fonts/cabin.woff2") format("woff2");
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: "Instrument Serif";
-  src: url("../fonts/instrument-serif.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+:root {
+  --gill: "Gill Sans", "Gill Sans MT", "Gill Sans Nova", "Cabin", "Helvetica Neue", Arial, sans-serif;
+  --sans: var(--gill);
+  --serif: var(--gill);
 }
+.phone { --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif; }
 
 /* ==========================================================================
    Hero — the name is hand lettering (assets/name-*.svg, inlined at build).
@@ -167,15 +170,15 @@
 }
 .vc__t1 {
   display: block;
-  font-family: "Oswald", var(--sans);
+  font-family: var(--gill);
   font-weight: 600;
-  letter-spacing: -.012em;
+  letter-spacing: -.005em;
 }
 .vc__t2 {
   display: block;
-  font-family: "Instrument Serif", var(--serif);
-  font-weight: 400;
-  letter-spacing: -.01em;
+  font-family: var(--gill);
+  font-weight: 300;
+  letter-spacing: 0;
 }
 
 /* number, swapped for an arrow on hover */

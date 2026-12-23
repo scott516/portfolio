@@ -77,6 +77,12 @@ node build-editorial.mjs   # writes versions/editorial/index.html + work/<slug>.
 
 ### Editorial — Visual (a variant of the editorial design)
 
+**Type (since 23 Dec):** all text is Gill Sans, set as `--gill` in
+`versions/editorial-visual/css/visual.css`. Gill Sans is licensed (Monotype),
+so it isn't hosted: Macs and iPhones have it built in, and Windows has
+"Gill Sans MT" with Microsoft Office. Everyone else gets Cabin (SIL OFL,
+self-hosted). The phone mock-ups keep Inter Tight, since they show the app.
+
 `versions/editorial-visual/` is the editorial design with the numbered work
 index swapped for large visual case-study cards: a two-line title (Oswald 600
 name, Instrument Serif result — both SIL OFL, self-hosted in its `fonts/`)
