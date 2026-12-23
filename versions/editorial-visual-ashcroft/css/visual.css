@@ -86,7 +86,7 @@
   color: #171bdd;     /* poster blue */
   line-height: 0;
 }
-.hero__art--first { padding-bottom: var(--m); }
+.hero__art--first { padding-bottom: var(--m); position: relative; z-index: 3; }
 /* As "lucia" runs up under the intro text (on a short window), it fades from
    blue to an off-white. js/editorial.js sets --fade from 0 (clear of the
    text, full blue) to 1 (well under it). */
@@ -134,10 +134,14 @@
 
 /* the cards start straight under "lucia" (the label above them is visually
    hidden; the gap is the name's own bottom padding) */
+/* The top of the first row of cards peeks into the first screen, and "lucia"
+   sits over that strip (the name is layered above the cards). */
 .work--cards {
+  --peek: clamp(44px, 8svh, 96px);   /* how much of the cards shows above the fold */
   display: block;
   min-height: 0;
   padding-top: 0;
+  margin-top: calc(-1 * var(--peek));
   scroll-margin-top: calc(var(--top) + 2.6em);   /* the "Work" link lands the cards under the nav */
 }
 

@@ -224,7 +224,8 @@ function workCards(list) {
       const phones = comp === "trio"
         ? `${phone(cs.mockup, "b")}${phone(cs.mockup, "a")}${phone(cs.mockup, "b")}`
         : `${phone(cs.mockup, "a")}${phone(cs.mockup, "b")}`;
-      return `<li class="vc" data-reveal>
+      // the first row peeks above the fold, so it's shown from the start
+      return `<li class="vc"${i < 2 ? "" : " data-reveal"}>
           <a class="vc__a" href="work/${cs.slug}.html">
             <h3 class="vc__t"><span class="vc__t1">${esc(nameOf(cs))}</span><span class="vc__t2">${esc(impactOf(cs))}</span></h3>
             <span class="vc__go" aria-hidden="true">${arrowNE}</span>
