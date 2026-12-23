@@ -39,6 +39,16 @@ export const redirects = {
 
 // Ordered exactly as listed in the case-study index.
 // layout: "full" cards carry device mockups; "half" cards pair up as text tiles.
+// Case studies shown on the Editorial — Visual homepage, in this order. Picked in
+// the case study library. Ones left out keep their pages, so shared links work.
+// Still to add once written: VIP tracker & home personalisation (before Biind).
+export const featured = [
+  "app-onboarding",
+  "merchant-offer-redesign",
+  "profile-completion",
+  "biind",
+];
+
 export const caseStudies = [
   {
     slug: "app-onboarding",

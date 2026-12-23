@@ -21,7 +21,7 @@ import { writeFile, mkdir, copyFile, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
-import { site, caseStudies, redirects } from "./data/site.mjs";
+import { site, caseStudies, redirects, featured } from "./data/site.mjs";
 import { phoneScreen, redirectPage } from "./build.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -97,6 +97,12 @@ const short = {
 const nameOf = (cs) => short[cs.slug]?.name ?? cs.title.split(":")[0];
 const impactOf = (cs) => short[cs.slug]?.impact ?? cs.heroMetric.value;
 const ov = (cs, keys) => (cs.overview.find(([k]) => keys.includes(k)) || [])[1] || "";
+// What the Editorial — Visual pages list; the numbered Editorial design lists all.
+const picked = featured.map((slug) => {
+  const cs = caseStudies.find((c) => c.slug === slug);
+  if (!cs) throw new Error(`featured: no case study "${slug}"`);
+  return cs;
+});
 const nn = (i) => String(i + 1).padStart(2, "0");
 
 /* ------------------------------------------------------------------ utils */
@@ -213,8 +219,8 @@ function footer() {
 const STAGE_W = 720; // the card stage is 720×540, scaled to the panel by js/editorial.js
 const compOf = (i) => ((Math.floor(i / 2) + i) % 2 === 0 ? "trio" : "pair");
 
-function workCards() {
-  const cards = caseStudies
+function workCards(list) {
+  const cards = list
     .map((cs, i) => {
       const comp = compOf(i);
       const phones = comp === "trio"
@@ -234,7 +240,7 @@ function workCards() {
     .join("\n        ");
 
   return `<section class="work work--cards" id="work" data-spy="work" aria-labelledby="work-h">
-      <h2 class="work__head kv vh" id="work-h"><span class="kv__k">Selected Work:</span><span class="kv__v">${caseStudies.length} Case Studies</span></h2>
+      <h2 class="work__head kv vh" id="work-h"><span class="kv__k">Selected Work:</span><span class="kv__v">${list.length} Case Studies</span></h2>
       <ul class="vc-grid">
         ${cards}
       </ul>
@@ -242,9 +248,10 @@ function workCards() {
 }
 
 function renderHome({ cards = false, poster = false, nameArt = null, ratio = 4.7 } = {}) {
-  const heroSlides = caseStudies.map(slideSingle).join("");
+  const list = cards ? picked : caseStudies;
+  const heroSlides = list.map(slideSingle).join("");
 
-  const rows = caseStudies
+  const rows = list
     .map(
       (cs, i) => `<li class="wl__row${i === 0 ? " is-on" : ""}" data-i="${i}" data-reveal>
           <a class="wl__a" href="work/${cs.slug}.html">
@@ -257,8 +264,8 @@ function renderHome({ cards = false, poster = false, nameArt = null, ratio = 4.7
     )
     .join("\n        ");
 
-  const previewSlides = caseStudies.map((cs, i) => slidePair(cs, i, i === 0)).join("");
-  const captions = caseStudies
+  const previewSlides = list.map((cs, i) => slidePair(cs, i, i === 0)).join("");
+  const captions = list
     .map(
       (cs, i) => `<div class="work__cap${i === 0 ? " is-on" : ""}" data-i="${i}">
             ${kv("Surface:", esc(ov(cs, ["Surface", "Surfaces", "Platform", "Formats", "Systems"])))}
@@ -305,8 +312,8 @@ function renderHome({ cards = false, poster = false, nameArt = null, ratio = 4.7
       <p class="statement" data-lines>${esc(copy.about)}</p>
     </section>`}
 
-    ${cards ? workCards() : `<section class="work" id="work" data-spy="work" aria-labelledby="work-h">
-      <h2 class="work__head kv" id="work-h"><span class="kv__k">Selected Work:</span><span class="kv__v">${caseStudies.length} Case Studies</span></h2>
+    ${cards ? workCards(list) : `<section class="work" id="work" data-spy="work" aria-labelledby="work-h">
+      <h2 class="work__head kv" id="work-h"><span class="kv__k">Selected Work:</span><span class="kv__v">${list.length} Case Studies</span></h2>
       <ol class="wl">
         ${rows}
       </ol>
@@ -386,10 +393,11 @@ function renderSection(sec, i) {
     </section>`;
 }
 
-function renderCase(cs, i) {
-  const total = caseStudies.length;
-  const prev = caseStudies[i - 1];
-  const next = caseStudies[(i + 1) % total];
+function renderCase(cs, list) {
+  const i = list.indexOf(cs);
+  const total = list.length;
+  const prev = list[i - 1];
+  const next = list[(i + 1) % total];
   const sections = cs.sections.map(renderSection).join("\n    ");
   const reflIndex = cs.sections.length;
 
@@ -493,8 +501,10 @@ export async function buildEditorial() {
       ? (([, , w, h]) => +(w / h).toFixed(4))(nameArt.first.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number))
       : 4.7;
     await writeFile(join(out, "index.html"), renderHome({ cards: v.cards, poster: v.poster, nameArt, ratio }), "utf8");
-    for (let i = 0; i < caseStudies.length; i++) {
-      await writeFile(join(out, "work", `${caseStudies[i].slug}.html`), renderCase(caseStudies[i], i), "utf8");
+    for (const cs of caseStudies) {
+      // a case study that isn't featured still has a page, paged after the featured ones
+      const list = !v.cards ? caseStudies : picked.includes(cs) ? picked : [...picked, cs];
+      await writeFile(join(out, "work", `${cs.slug}.html`), renderCase(cs, list), "utf8");
     }
     for (const [from, to] of Object.entries(redirects)) {
       const target = caseStudies.find((c) => c.slug === to);
