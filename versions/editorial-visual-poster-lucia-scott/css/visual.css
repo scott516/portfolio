@@ -71,7 +71,7 @@
   position: absolute;
   left: 0; right: 0;
   top: var(--stage-top);
-  bottom: min(calc(var(--word-h) + var(--m) + 3vh), calc(100% - var(--stage-top) - 42%));
+  bottom: min(calc(var(--word-h) + var(--name-gap) + 3vh), calc(100% - var(--stage-top) - 42%));
   z-index: 1;
   container-type: size;
 }
@@ -86,7 +86,7 @@
   color: #171bdd;     /* poster blue */
   line-height: 0;
 }
-.hero__art--first { padding-bottom: var(--m); position: relative; z-index: 3; }
+.hero__art--first { padding-bottom: var(--name-gap); position: relative; z-index: 3; }
 /* As "lucia" runs up under the intro text (on a short window), it fades from
    blue to an off-white. js/editorial.js sets --fade from 0 (clear of the
    text, full blue) to 1 (well under it). */
@@ -136,8 +136,13 @@
    hidden; the gap is the name's own bottom padding) */
 /* The top of the first row of cards peeks into the first screen, and "lucia"
    sits over that strip (the name is layered above the cards). */
-.work--cards {
+:root {
   --peek: clamp(44px, 8svh, 96px);   /* how much of the cards shows above the fold */
+  --overlap: 12px;                   /* how far "lucia" reaches down over the cards' top
+                                        edge: less than the space above the titles */
+  --name-gap: calc(var(--peek) - var(--overlap));   /* window bottom → bottom of "lucia" */
+}
+.work--cards {
   display: block;
   min-height: 0;
   padding-top: 0;
