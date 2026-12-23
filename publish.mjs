@@ -7,14 +7,17 @@
 //   "original"   the original site at /            (as before)
 //                the editorial design at /versions/editorial/
 //
-//   "editorial"  the editorial design at /
-//                the original site, unchanged, at /original/
-//                (with its variants gallery at /original/versions.html)
+//   "editorial"          the editorial design at /
+//   "editorial-visual"   Editorial — Visual (hand-lettered name) at /
+//                With either of these, the original site moves to /original/,
+//                and every design version stays at its usual address
+//                (/versions/<name>/, gallery at /versions.html), so links
+//                to any version keep working whichever one is the homepage.
 //
 // Nothing in the repo is moved or rewritten either way — both designs keep
 // living in their own folders, and swapping is a one-word change.
 // ---------------------------------------------------------------------------
-import { cp, mkdir, readFile, readdir, rm } from "node:fs/promises";
+import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -25,7 +28,11 @@ const OUT = join(ROOT, "_site");
 const SKIP = new Set([".git", ".github", "_site", "node_modules"]);
 
 // Designs that can be the homepage → their folder (null = the repo root site).
-const DESIGNS = { original: null, editorial: "versions/editorial" };
+const DESIGNS = {
+  original: null,
+  editorial: "versions/editorial",
+  "editorial-visual": "versions/editorial-visual",
+};
 
 async function copyRepoSite(dest) {
   await mkdir(dest, { recursive: true });
@@ -50,8 +57,16 @@ async function main() {
     console.log("Published: original at /, editorial at /versions/editorial/.");
   } else {
     await copyRepoSite(join(OUT, "original"));
+    // keep every version (and the gallery) where it always is
+    await cp(join(ROOT, "versions"), join(OUT, "versions"), { recursive: true });
+    const gallery = (await readFile(join(ROOT, "versions.html"), "utf8"))
+      // the gallery's "Default" card means the original site, now at /original/,
+      // and the gallery's own styles, scripts and images are the original's too
+      .replace(/(<a class="variant-card" href=")index\.html(")/, "$1original/index.html$2")
+      .replace(/((?:href|src)=")((?:css|js|assets|fonts)\/)/g, "$1original/$2");
+    await writeFile(join(OUT, "versions.html"), gallery, "utf8");
     await cp(join(ROOT, DESIGNS[homepage]), OUT, { recursive: true });
-    console.log(`Published: ${homepage} at /, original at /original/.`);
+    console.log(`Published: ${homepage} at /, original at /original/, versions at /versions/.`);
   }
 }
 

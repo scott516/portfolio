@@ -130,10 +130,14 @@ the one word and commit to `main` (the GitHub web editor is fine); the deploy
 workflow republishes in about a minute. Nothing else changes, and the other
 design stays online:
 
-| `"homepage"` | At `/portfolio/` | The other design |
+| `"homepage"` | At `/portfolio/` | Everything else |
 | --- | --- | --- |
-| `"original"` (default) | the original site | editorial at `/portfolio/versions/editorial/` |
-| `"editorial"` | the editorial design | original at `/portfolio/original/` |
+| `"original"` | the original site | versions at `/portfolio/versions/<name>/` |
+| `"editorial"` | the editorial design | original at `/portfolio/original/`; versions at `/portfolio/versions/<name>/` |
+| `"editorial-visual"` (live since 23 Dec) | Editorial — Visual, hand-lettered name | original at `/portfolio/original/`; versions at `/portfolio/versions/<name>/` |
+
+Whichever design is the homepage, every version keeps its own address under
+`/portfolio/versions/` and the gallery stays at `/portfolio/versions.html`.
 
 `publish.mjs` does the assembling (into `_site/`, which is what gets
 deployed); run `node publish.mjs` locally to preview either arrangement.
