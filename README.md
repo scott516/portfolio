@@ -141,7 +141,8 @@ design stays online:
 | --- | --- | --- |
 | `"original"` | the original site | versions at `/portfolio/versions/<name>/` |
 | `"editorial"` | the editorial design | original at `/portfolio/original/`; versions at `/portfolio/versions/<name>/` |
-| `"editorial-visual"` (live since 23 Dec) | Editorial — Visual, hand-lettered name | original at `/portfolio/original/`; versions at `/portfolio/versions/<name>/` |
+| `"editorial-visual-6tm"` (live since 29 Dec) | Editorial — Visual, 6TM italic name | original at `/portfolio/original/`; versions at `/portfolio/versions/<name>/` |
+| `"editorial-visual"` | Editorial — Visual, hand-lettered name | original at `/portfolio/original/`; versions at `/portfolio/versions/<name>/` |
 
 Whichever design is the homepage, every version keeps its own address under
 `/portfolio/versions/` and the gallery stays at `/portfolio/versions.html`.

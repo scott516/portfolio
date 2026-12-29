@@ -9,7 +9,8 @@
 //
 //   "editorial"          the editorial design at /
 //   "editorial-visual"   Editorial — Visual (hand-lettered name) at /
-//                With either of these, the original site moves to /original/,
+//   "editorial-visual-6tm"  the same with the 6TM italic "LUCIA" at /
+//                With any of these, the original site moves to /original/,
 //                and every design version stays at its usual address
 //                (/versions/<name>/, gallery at /versions.html), so links
 //                to any version keep working whichever one is the homepage.
@@ -32,6 +33,7 @@ const DESIGNS = {
   original: null,
   editorial: "versions/editorial",
   "editorial-visual": "versions/editorial-visual",
+  "editorial-visual-6tm": "versions/editorial-visual-6tm",
 };
 
 async function copyRepoSite(dest) {
