@@ -51,21 +51,20 @@
   --word-h: calc((100vw - 2 * var(--m)) / var(--r1, 4.7));
   --stage-top: calc(var(--top) + 2.6em);   /* clear the header nav */
 }
-/* The intro is a narrow column at the top left, lined up under "Index" and three
-   of the header's 15 columns wide. */
+/* The intro is the first of the three columns, under "About". */
 .hero__intro {
   position: absolute;
   z-index: 2;
   top: var(--stage-top);
   left: var(--m);
-  width: max(200px, calc((100vw - 2 * var(--m) - 14 * var(--g)) / 5 + 2 * var(--g)));
+  width: calc(4 * (100vw - 2 * var(--m) - 14 * var(--g)) / 15 + 3 * var(--g));
   font: 400 var(--fs-ui)/1.35 var(--sans);
   letter-spacing: -.005em;
   scroll-margin-top: var(--stage-top);   /* "About" lands at the very top */
 }
 .hero__intro-name { font-weight: 700; margin-bottom: .5em; }
-/* Experience sits under "Work"; the results sit under "About" and "Contact".
-   Both line up with the header's 15 columns and the top of the intro. */
+/* The header's three links each take a third (five of its 15 columns), and
+   Experience and the results line up under the second and third. */
 .hero__work, .hero__data {
   position: absolute;
   z-index: 2;
@@ -75,14 +74,15 @@
   --col: calc((100vw - 2 * var(--m) - 14 * var(--g)) / 15);
 }
 .hero__work {
-  left: calc(var(--m) + 4 * (var(--col) + var(--g)));
-  width: calc(4 * var(--col) + 2 * var(--g));
+  left: calc(var(--m) + 5 * (var(--col) + var(--g)));
+  width: calc(4 * var(--col) + 3 * var(--g));
 }
 .hero__h { font-weight: 700; margin-bottom: .5em; }
 .hero__work li { margin-bottom: .35em; }
 .hero__data {
-  left: calc(var(--m) + 8 * (var(--col) + var(--g)));
-  right: var(--m);
+  left: calc(var(--m) + 10 * (var(--col) + var(--g)));
+  /* stops short of the LinkedIn tab on the right edge */
+  right: calc(var(--m) + clamp(40px, 3.6vw, 60px));
 }
 .hero__data li {
   display: grid;
@@ -123,7 +123,7 @@
   }
   .hero__intro { padding: var(--stage-top) var(--m) 0; scroll-margin-top: 0; }
   .hero__work { padding: 28px var(--m) 0; }
-  .hero__data { margin: 28px var(--m) 0; }
+  .hero__data { margin: 28px calc(var(--m) + 44px) 0 var(--m); }
   .hero__art--first { margin-top: auto; padding-top: 32px; }
 }
 @media (max-width: 760px) {
@@ -264,8 +264,10 @@
   .vc__a:hover .vstage .phone { transform: none; }
 }
 
-/* "Copy email" keeps the last column, where "Contact" was */
-.hd__link.hd__link--copy { grid-column: 13 / 16; }
+/* three nav links, evenly spaced: a third of the page each */
+.hd__nav .hd__link:nth-child(1) { grid-column: 1 / 6; }
+.hd__nav .hd__link:nth-child(2) { grid-column: 6 / 11; }
+.hd__nav .hd__link:nth-child(3) { grid-column: 11 / 16; }
 
 /* a fluorescent yellow tab on the right edge, linking to LinkedIn */
 .li-tab {
