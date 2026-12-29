@@ -102,7 +102,9 @@
   color: #171bdd;     /* poster blue */
   line-height: 0;
 }
-.hero__art--first { padding-bottom: var(--name-gap); position: relative; z-index: 3; }
+/* under the text (z-index 2), so on short windows the faded lettering sits
+   behind it; still above the cards it dips into */
+.hero__art--first { padding-bottom: var(--name-gap); position: relative; z-index: 1; }
 /* As "lucia" runs up under the intro text (on a short window), it fades from
    blue to an off-white. js/editorial.js sets --fade from 0 (clear of the
    text, full blue) to 1 (well under it). */
