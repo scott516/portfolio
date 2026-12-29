@@ -84,15 +84,17 @@
   /* stops short of the LinkedIn tab on the right edge */
   right: calc(var(--m) + clamp(40px, 3.6vw, 60px));
 }
-.hero__data li {
+.hero__data li { border-bottom: 1px solid var(--c); }
+.hero__data a {
   display: grid;
   grid-template-columns: 5.2em minmax(0, 1fr);
   column-gap: var(--g);
   align-items: baseline;
   padding: .7em 0;
-  border-bottom: 1px solid var(--c);
+  transition: opacity .3s;
 }
-.hero__data li:first-child { padding-top: 0; }
+.hero__data li:first-child a { padding-top: 0; }
+.hero__data a:hover { opacity: .6; }
 .hero__data .hero__h { margin-bottom: .5em; }
 .hero__num { font-size: 1.7em; line-height: 1.1; }
 .hero__art {

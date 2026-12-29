@@ -322,7 +322,7 @@ function renderHome({ cards = false, poster = false, nameArt = null, ratio = 4.7
         <div class="hero__data">
           <h2 class="hero__h">Highlights</h2>
           <ul>
-          ${site.stats.map((s) => `<li><span class="hero__num">${esc(s.value)}</span><span>${esc(s.label)}</span></li>`).join("\n          ")}
+          ${site.stats.map((s) => `<li><a href="work/${s.slug}.html"><span class="hero__num">${esc(s.value)}</span><span>${esc(s.label)}</span></a></li>`).join("\n          ")}
           </ul>
         </div>
         <div class="hero__art hero__art--first" aria-hidden="true">${nameArt.first}</div>
