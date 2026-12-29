@@ -165,6 +165,21 @@
     spied.forEach(function (s) { spy.observe(s); });
   }
 
+  /* ------------------------------------------------------- copy email */
+  $$("[data-copy]").forEach(function (a) {
+    var label = a.textContent, timer;
+    a.addEventListener("click", function (e) {
+      // no clipboard access: let the mailto link open a new email instead
+      if (!navigator.clipboard) return;
+      e.preventDefault();
+      navigator.clipboard.writeText(a.getAttribute("data-copy")).then(function () {
+        a.textContent = "Email copied";
+        clearTimeout(timer);
+        timer = setTimeout(function () { a.textContent = label; }, 2000);
+      }, function () { window.location.href = a.href; });
+    });
+  });
+
   /* ------------------------------------------------- back to top, year */
   $$("[data-top]").forEach(function (a) {
     a.addEventListener("click", function (e) {

@@ -263,3 +263,34 @@
   .vstage .phone, .vc__go { transition: none; }
   .vc__a:hover .vstage .phone { transform: none; }
 }
+
+/* "Copy email" keeps the last column, where "Contact" was */
+.hd__link.hd__link--copy { grid-column: 13 / 16; }
+
+/* a fluorescent yellow tab on the right edge, linking to LinkedIn */
+.li-tab {
+  position: fixed;
+  z-index: 41;
+  right: 0;
+  top: 36svh;
+  display: grid;
+  place-items: center;
+  width: clamp(40px, 3.6vw, 60px);
+  aspect-ratio: 1;
+  background: #eaff00;
+  color: #161310;
+  transition: width .3s var(--ease);
+}
+.li-tab svg { width: 44%; height: auto; }
+.li-tab:hover, .li-tab:focus-visible { width: clamp(52px, 4.6vw, 76px); }
+.li-tab:focus-visible { outline: 2px solid #161310; outline-offset: -4px; }
+@media (max-width: 680px) {
+  /* clear of the text on phones */
+  .li-tab { top: auto; bottom: 18svh; width: 40px; }
+}
+
+/* "Work" scrolls the cards to the top of the window, so the lettering is out of
+   the way; their titles keep clear of the nav */
+.work--cards { scroll-margin-top: 0; }
+.vc__t { padding-top: calc(var(--vc-pad) * 1.2 + 20px); }
+.vc__go { top: calc(var(--vc-pad) * 1.2 + var(--vc-in) + 20px); }

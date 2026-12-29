@@ -17,6 +17,7 @@
 // or as the homepage — see live-site.json.
 // Pure Node, no dependencies.
 // ---------------------------------------------------------------------------
+import { readFileSync } from "node:fs";
 import { writeFile, mkdir, copyFile, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
@@ -169,9 +170,13 @@ function head({ title, description, base = "", cards = false, poster = false }) 
 </head>`;
 }
 
+// Font Awesome Free's LinkedIn icon (CC BY 4.0; its notice stays in the file).
+const linkedinIcon = readFileSync(join(ROOT, "assets", "linkedin-in.svg"), "utf8").trim()
+  .replace("<svg ", '<svg aria-hidden="true" focusable="false" fill="currentColor" ');
+
 /* ------------------------------------------------------------- header */
 // page: "home" | "case" — sets which nav links point at in-page anchors.
-function header(page) {
+function header(page, cards = false) {
   const home = page === "home" ? "" : "../index.html";
   const links = [
     { key: "index", label: "Index", href: `${home}#top` },
@@ -180,10 +185,17 @@ function header(page) {
     { key: "contact", label: "Contact", href: `${home}#contact` },
   ];
   const active = page === "home" ? "index" : "work";
+  // Editorial — Visual: About (the top of the page), Work, and a button that
+  // copies the email address. Without JavaScript it opens a new email.
+  if (cards) links.splice(0, links.length,
+    { key: "index", label: "About", href: `${home}#top` },
+    { key: "work", label: "Work", href: `${home}#work` },
+    { key: "copy", label: "Copy email", href: `mailto:${site.email}`, copy: site.email });
   // One link per header column, spread across the full width of the page.
   const navLinks = links
     .map((l) => {
       const on = l.key === active;
+      if (l.copy) return `<a class="hd__link hd__link--copy" href="${l.href}" data-copy="${l.copy}" aria-live="polite">${l.label}</a>`;
       return `<a class="hd__link${on ? " is-on" : ""}" href="${l.href}" data-spy-link="${l.key}"${on ? ' aria-current="page"' : ""}>${l.label}</a>`;
     })
     .join("\n      ");
@@ -193,7 +205,8 @@ function header(page) {
     <nav class="hd__nav" aria-label="Primary">
       ${navLinks}
     </nav>
-  </header>`;
+  </header>${cards ? `
+  <a class="li-tab" href="${site.linkedinUrl}" target="_blank" rel="noopener" aria-label="LinkedIn profile">${linkedinIcon}</a>` : ""}`;
 }
 
 /* ------------------------------------------------------------- footer */
@@ -289,7 +302,7 @@ function renderHome({ cards = false, poster = false, nameArt = null, ratio = 4.7
 
   return `${head({ title: `${site.name} — ${site.role}`, description: site.bio, cards, poster })}
 <body class="home">
-  ${header("home")}
+  ${header("home", cards)}
 
   <main id="main">
     <section class="hero${poster ? " hero--poster" : ""}" id="top" data-spy="index">
@@ -420,7 +433,7 @@ function renderCase(cs, list, { cards = false } = {}) {
 
   return `${head({ title: `${cs.title} — ${site.name}`, description: cs.summary, base: "../", cards })}
 <body class="case">
-  ${header("case")}
+  ${header("case", cards)}
 
   <main id="main">
     <section class="cs-top" id="top">
