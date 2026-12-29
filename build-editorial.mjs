@@ -51,6 +51,7 @@ export const NAME_VERSIONS = [
   { dir: "editorial-visual-maru-2", label: "7 · GT Maru 2", note: "GT Maru, \"Lucia\" as set in Figma (capital L), exported as outlines." },
   { dir: "editorial-visual-poster-lucia", label: "8 · City poster — Lucia", note: "City-poster font, \"Lucia\" traced from your image, leaning L from the character sheet." },
   { dir: "editorial-visual-poster-lucia-scott", label: "9 · City poster — Lucia Scott", note: "City-poster font, \"Lucia Scott\" on one line, leaning L and the larger S from the character sheet." },
+  { dir: "editorial-visual-6tm", label: "10 · 6TM italic", note: "Black serif-italic capitals traced from the 6TM magazine specimen." },
 ];
 const VISUAL = join(ROOT, "versions", "editorial-visual");
 

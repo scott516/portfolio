@@ -123,6 +123,7 @@ folder (only its `assets/name-lucia.svg` differs; listed in `NAME_VERSIONS` in
 | 7 | `versions/editorial-visual-maru-2/` | GT Maru — "Lucia" as set in Figma (capital L), exported from Figma as outlines |
 | 8 | `versions/editorial-visual-poster-lucia/` | City-poster font (unnamed, ©2025) — "Lucia" traced from an image, with the leaning L alternate from its character sheet |
 | 9 | `versions/editorial-visual-poster-lucia-scott/` | Same font — "Lucia Scott" on one line, with the leaning L and the larger S alternates |
+| 10 | `versions/editorial-visual-6tm/` | Serif-italic display capitals (unnamed, from the 6TM magazine specimen) — "LUCIA" traced, as the specimen has capitals only |
 
 Abra, Djore, Ashcroft and GT Maru are commercial fonts (Ashcroft and GT Maru were
 only available as trials), so each version uses the closest free font, set as
