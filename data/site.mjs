@@ -16,9 +16,9 @@ export const site = {
   resumeUrl: "#resume",
   intro: "Product design that ships real, measurable impact — across native mobile and web.",
   stats: [
+    { value: "+117%", label: "YoY lift in push notification opt-ins through onboarding" },
     { value: "+14.2%", label: "YoY app revenue from a redesigned merchant & offer experience" },
     { value: "+447%", label: "Growth in average daily customer profile completions" },
-    { value: "+117%", label: "YoY lift in push notification opt-ins through onboarding" },
   ],
   // Newest first. Shown on the Editorial — Visual home page.
   experience: [
@@ -54,6 +54,7 @@ export const featured = [
   "app-onboarding",
   "merchant-offer-redesign",
   "profile-completion",
+  "loyalty-rewards",
   "biind",
 ];
 

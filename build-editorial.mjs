@@ -306,9 +306,12 @@ function renderHome({ cards = false, poster = false, nameArt = null, ratio = 4.7
             ${site.experience.map((e) => `<li>${esc(e.company)}: ${esc(e.role)} (${esc(e.dates)})</li>`).join("\n            ")}
           </ul>
         </div>
-        <ul class="hero__data" aria-label="Selected results">
+        <div class="hero__data">
+          <h2 class="hero__h">Highlights</h2>
+          <ul>
           ${site.stats.map((s) => `<li><span class="hero__num">${esc(s.value)}</span><span>${esc(s.label)}</span></li>`).join("\n          ")}
-        </ul>
+          </ul>
+        </div>
         <div class="hero__art hero__art--first" aria-hidden="true">${nameArt.first}</div>
       </div>`
         : `${tile(heroSlides, { cls: "hero__tile", cycle: true })}
