@@ -26,8 +26,8 @@
 
 /* ==========================================================================
    Hero — the name is hand lettering (assets/name-*.svg, inlined at build).
-   The first screen is the phone over "lucia", edge to edge at the bottom;
-   "scott", also edge to edge, sits straight under it, just below the fold.
+   The first screen is the intro, experience and results over "lucia", edge to
+   edge at the bottom.
    ========================================================================== */
 .vh {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
@@ -41,8 +41,8 @@
 .hero__screen {
   position: relative;
   /* exactly the window's height, however short: "lucia" always sits on the
-     bottom edge. If the window is too short for it to clear the intro and the
-     phone, it slides under them and fades out (see .hero__art--first) */
+     bottom edge. If the window is too short for it to clear the text
+     above, it slides under it and fades out (see .hero__art--first) */
   height: 100vh; height: 100svh;
   display: flex;
   flex-direction: column;
@@ -64,23 +64,36 @@
   scroll-margin-top: var(--stage-top);   /* "About" lands at the very top */
 }
 .hero__intro-name { font-weight: 700; margin-bottom: .5em; }
-/* The phone sits in the space above "lucia". When the word is so tall that the
-   space drops under 42% of the screen, the phone keeps that much room and
-   floats over the top of the letters instead. */
-.hero__stage {
+/* Experience sits under "Work"; the results sit under "About" and "Contact".
+   Both line up with the header's 15 columns and the top of the intro. */
+.hero__work, .hero__data {
   position: absolute;
-  left: 0; right: 0;
+  z-index: 2;
   top: var(--stage-top);
-  bottom: min(calc(var(--word-h) + var(--name-gap) + 3vh), calc(100% - var(--stage-top) - 42%));
-  z-index: 1;
-  container-type: size;
+  font: 400 var(--fs-ui)/1.35 var(--sans);
+  letter-spacing: -.005em;
+  --col: calc((100vw - 2 * var(--m) - 14 * var(--g)) / 15);
 }
-.hero--poster .hero__tile {
-  width: min(max(200px, 18.31vw), 66cqh);
-  min-width: 0;
-  transform: translate(-50%, -50%);
-  background: none;   /* just the phone, no box */
+.hero__work {
+  left: calc(var(--m) + 4 * (var(--col) + var(--g)));
+  width: calc(4 * var(--col) + 2 * var(--g));
 }
+.hero__h { font-weight: 700; margin-bottom: .5em; }
+.hero__work li { margin-bottom: .35em; }
+.hero__data {
+  left: calc(var(--m) + 8 * (var(--col) + var(--g)));
+  right: var(--m);
+}
+.hero__data li {
+  display: grid;
+  grid-template-columns: 5.2em minmax(0, 1fr);
+  column-gap: var(--g);
+  align-items: baseline;
+  padding: .7em 0;
+  border-bottom: 1px solid var(--c);
+}
+.hero__data li:first-child { padding-top: 0; }
+.hero__num { font-size: 1.7em; line-height: 1.1; }
 .hero__art {
   padding: 0 var(--m);
   color: #171bdd;     /* poster blue */
@@ -98,29 +111,24 @@
 }
 .hero__art svg { display: block; width: 100%; height: auto; overflow: visible; }
 
-/* on phones the intro runs under the header and the phone follows it */
+/* on phones the three blocks stack under the header, then "lucia" */
 @media (max-width: 680px) {
-  .hero__screen { height: auto; min-height: 100svh; }
-  .hero__intro {
+  .hero__screen { height: auto; min-height: 100svh; justify-content: flex-start; }
+  .hero__intro, .hero__work, .hero__data {
     position: static;
     width: auto;
     max-width: 34em;
-    padding: var(--stage-top) var(--m) 0;
     font-size: 15px;
-    scroll-margin-top: 0;
   }
-  .hero__stage {
-    position: relative;
-    top: auto; bottom: auto;
-    flex: 1 0 320px;
-    margin: 2vh 0;
-  }
+  .hero__intro { padding: var(--stage-top) var(--m) 0; scroll-margin-top: 0; }
+  .hero__work { padding: 28px var(--m) 0; }
+  .hero__data { margin: 28px var(--m) 0; }
+  .hero__art--first { margin-top: auto; padding-top: 32px; }
 }
 @media (max-width: 760px) {
   /* editorial.css scales the nav with the width, far too big on a narrow
      window or small tablet, so cap it */
   :root { --fs-ui: clamp(14px, 3.73vw, 16px); }
-  .hero--poster .hero__tile { width: min(53.07vw, 66cqh); }
 }
 
 :root {

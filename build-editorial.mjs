@@ -300,7 +300,15 @@ function renderHome({ cards = false, poster = false, nameArt = null, ratio = 4.7
           <p class="hero__intro-name">${esc(site.name)}</p>
           <p>${esc(copy.intro).replace("end-to-end", '<span style="white-space:nowrap">end-to-end</span>')}</p>
         </div>
-        <div class="hero__stage">${tile(heroSlides, { cls: "hero__tile", cycle: true })}</div>
+        <div class="hero__work">
+          <h2 class="hero__h">Experience</h2>
+          <ul>
+            ${site.experience.map((e) => `<li>${esc(e.company)}: ${esc(e.role)} (${esc(e.dates)})</li>`).join("\n            ")}
+          </ul>
+        </div>
+        <ul class="hero__data" aria-label="Selected results">
+          ${site.stats.map((s) => `<li><span class="hero__num">${esc(s.value)}</span><span>${esc(s.label)}</span></li>`).join("\n          ")}
+        </ul>
         <div class="hero__art hero__art--first" aria-hidden="true">${nameArt.first}</div>
       </div>`
         : `${tile(heroSlides, { cls: "hero__tile", cycle: true })}
@@ -324,12 +332,12 @@ function renderHome({ cards = false, poster = false, nameArt = null, ratio = 4.7
       </div>
     </section>`}
 
-    <section class="impact" data-spy="work" aria-labelledby="impact-h">
+    ${poster ? "" : `<section class="impact" data-spy="work" aria-labelledby="impact-h">
       <h2 class="impact__head kv" id="impact-h"><span class="kv__k">Impact:</span><span class="kv__v">Selected Results</span></h2>
       <div class="impact__grid">
         ${stats}
       </div>
-    </section>
+    </section>`}
 
     <section class="quote" data-spy="about" aria-label="Testimonial">
       <figure>

@@ -59,16 +59,14 @@
   /* ---------------- fade the giant name as it runs up under the intro text */
   // --fade on .hero__art--first stays 0 (full blue) while "lucia" is clear of
   // the intro, and rises to 1 once its top is well past the intro's last line
-  // (by 35% of its height). The phone overlapping the letters doesn't count:
-  // that happens at ordinary heights and the name should stay blue there.
-  // Only the window's size changes this; scrolling moves everything together.
+  // (by 35% of its height). Only the window's size changes this; scrolling moves everything together.
   var nameArt = document.querySelector(".hero__art--first");
   var nameSvg = nameArt && nameArt.querySelector("svg");
   if (nameSvg) {
     var heroIntro = document.querySelector(".hero__intro");
     var fadeName = function () {
       var a = nameSvg.getBoundingClientRect(), lowest = -Infinity;
-      [heroIntro].forEach(function (el) {
+      [heroIntro].concat($$(".hero__work, .hero__data")).forEach(function (el) {
         if (!el) return;
         var r = el.getBoundingClientRect();
         if (r.height) lowest = Math.max(lowest, r.bottom);
