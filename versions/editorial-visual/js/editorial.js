@@ -173,9 +173,11 @@
       if (!navigator.clipboard) return;
       e.preventDefault();
       navigator.clipboard.writeText(a.getAttribute("data-copy")).then(function () {
-        a.textContent = "Email copied";
+        // the old label stays, hidden, to hold the width so nothing else moves
+        a.innerHTML = '<span class="copy__hold">' + label + '</span><span class="copy__msg">Email copied</span>';
+        a.classList.add("is-copied");
         clearTimeout(timer);
-        timer = setTimeout(function () { a.textContent = label; }, 2000);
+        timer = setTimeout(function () { a.textContent = label; a.classList.remove("is-copied"); }, 2000);
       }, function () { window.location.href = a.href; });
     });
   });

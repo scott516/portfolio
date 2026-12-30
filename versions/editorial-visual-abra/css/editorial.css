@@ -638,3 +638,12 @@ a.kv__v:hover { opacity: .7; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
 }
+
+/* "Email copied" sits over the "Copy email" space without resizing it: it grows
+   leftwards when the link is at the right edge, rightwards when in a column */
+.hd__link.is-copied { position: relative; }
+.copy__hold { visibility: hidden; white-space: nowrap; }
+.copy__msg { position: absolute; top: 0; right: 0; white-space: nowrap; }
+@media (min-width: 681px) { .copy__msg { right: auto; left: 0; } }
+.hd__link.is-copied:focus-visible { outline: 0; }
+.hd__link.is-copied:focus-visible .copy__msg { outline: 1px solid currentColor; outline-offset: 3px; }
