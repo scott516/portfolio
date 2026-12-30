@@ -429,3 +429,10 @@
 .hero__social a:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
 .hero__social svg { width: 17px; height: 17px; }
 .hero__social a + a svg { width: 13px; height: 13px; }   /* the "in" */
+
+/* button icons the same size as the yellow tab's "in" at every width, with half
+   the former space at the sides */
+.hero__social { --i: calc(clamp(32px, 2.88vw, 48px) * .44); }
+.hero__social a { width: calc(var(--i) + 17px); height: max(28px, calc(var(--i) * 1.15 + 8px)); }
+.hero__social svg { width: calc(var(--i) * 1.2); height: calc(var(--i) * 1.2); }   /* envelope: as wide as the "in" */
+.hero__social a + a svg { width: var(--i); height: auto; }
