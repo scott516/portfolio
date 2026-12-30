@@ -415,17 +415,17 @@
 /* the labels "Kind words from:", "Email:" and "LinkedIn:" are semibold */
 .quote--grid .kv__k, .ft__contact .kv__k { font-weight: 600; }
 
-/* oval email and LinkedIn buttons under the intro: the same line as the
+/* pill-shaped email and LinkedIn buttons under the intro: the same line as the
    Highlights dividers, no fill */
 .hero__social { display: flex; gap: 8px; margin-top: 18px; }
 .hero__social a {
   display: grid; place-items: center;
   width: 46px; height: 28px;
-  border: 1px solid var(--c); border-radius: 50%;
+  border: 1px solid var(--c); border-radius: 100px;
   background: none; color: var(--c);
   transition: opacity .3s;
 }
 .hero__social a:hover { opacity: .6; }
 .hero__social a:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
-.hero__social svg { width: 16px; height: 16px; }
+.hero__social svg { width: 17px; height: 17px; }
 .hero__social a + a svg { width: 13px; height: 13px; }   /* the "in" */

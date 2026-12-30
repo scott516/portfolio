@@ -333,7 +333,7 @@ function renderHome({ cards = false, poster = false, nameArt = null, ratio = 4.7
           <p class="hero__intro-name">${esc(site.name)}</p>
           <p>${esc(copy.intro).replace("end-to-end", '<span style="white-space:nowrap">end-to-end</span>')}</p>
           <p class="hero__social">
-            <a href="mailto:${site.email}" aria-label="Email ${esc(site.name)}" title="Email"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M3.3 5h17.4L12 12.3z"/><path d="M2 6.9l10 8.4 10-8.4V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg></a>
+            <a href="mailto:${site.email}" aria-label="Email ${esc(site.name)}" title="Email"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><mask id="env-flap"><rect width="24" height="24" fill="#fff"/><path d="M6 8.8l4.5 3.4a2.5 2.5 0 0 0 3 0L18 8.8" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></mask><rect x="2" y="4" width="20" height="16" rx="5" mask="url(#env-flap)"/></svg></a>
             <a href="${site.linkedinUrl}" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn">${linkedinIcon}</a>
           </p>
         </div>
