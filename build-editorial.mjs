@@ -205,8 +205,7 @@ function header(page, cards = false) {
     <nav class="hd__nav" aria-label="Primary">
       ${navLinks}
     </nav>
-  </header>${cards ? `
-  <a class="li-tab" href="${site.linkedinUrl}" target="_blank" rel="noopener" aria-label="LinkedIn profile">${linkedinIcon}</a>` : ""}`;
+  </header>`;
 }
 
 /* ------------------------------------------------------------- footer */
@@ -338,7 +337,6 @@ function renderHome({ cards = false, poster = false, nameArt = null, ratio = 4.7
           </p>
         </div>
         <div class="hero__work">
-          <a class="li-tab li-tab--inline" href="${site.linkedinUrl}" target="_blank" rel="noopener" aria-label="LinkedIn profile">${linkedinIcon}</a>
           <h2 class="hero__h">Experience</h2>
           <ul>
             ${site.experience.map((e) => `<li>${esc(e.company)}: ${esc(e.role)} (${esc(e.dates)})</li>`).join("\n            ")}
