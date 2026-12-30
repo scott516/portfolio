@@ -417,7 +417,7 @@
 
 /* pill-shaped email and LinkedIn buttons under the intro: the same line as the
    Highlights dividers, no fill */
-.hero__social { display: flex; gap: 8px; margin-top: 18px; }
+.hero__social { display: flex; gap: 8px; margin-top: 13px; }
 .hero__social a {
   display: grid; place-items: center;
   width: 46px; height: 28px;
