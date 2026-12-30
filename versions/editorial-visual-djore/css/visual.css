@@ -160,7 +160,7 @@
   letter-spacing: -.01em;
   color: inherit; text-decoration: none;
 }
-.hero__more span { font-size: .75em; margin-right: .35em; }
+.hero__more span { font-size: .75em; margin-left: .35em; }
 .work--cards {
   display: block;
   min-height: 0;
