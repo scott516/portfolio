@@ -89,7 +89,7 @@
   display: grid;
   grid-template-columns: 5.2em minmax(0, 1fr) auto;
   column-gap: var(--g);
-  align-items: baseline;
+  align-items: center;   /* figure sits level with the middle of its description */
   padding: .7em 0;
   transition: opacity .3s;
 }
