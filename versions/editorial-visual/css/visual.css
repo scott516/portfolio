@@ -436,3 +436,11 @@
 .hero__social a { width: calc(var(--i) + 26.5px); height: max(calc(33.6px - var(--i) * .23), calc(var(--i) * 1.15 + 9.6px)); }
 .hero__social svg { width: calc(var(--i) * 1.35); height: calc(var(--i) * 1.35); }   /* envelope: a touch wider than the "in" */
 .hero__social a + a svg { width: var(--i); height: auto; }
+
+/* one size for body copy on every page: 16px, and 14px once the columns stack.
+   It does not scale with the window in between. */
+:root { --fs-ui: 16px; --fs-body: 16px; --fs-cap: 16px; }
+@media (max-width: 680px) {
+  :root { --fs-ui: 14px; --fs-body: 14px; --fs-cap: 14px; }
+  .hero__intro, .hero__work, .hero__data { font-size: var(--fs-ui); }
+}
