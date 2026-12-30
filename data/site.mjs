@@ -22,7 +22,7 @@ export const site = {
   ],
   // Newest first. Shown on the Editorial — Visual home page.
   experience: [
-    { company: "VoucherCodes", role: "Senior Product Designer", dates: "2025 - present" },
+    { company: "VoucherCodes", role: "Senior Product Designer - App Design Lead", dates: "2025 - present" },
     { company: "VoucherCodes", role: "Product Designer", dates: "2024 - 2025" },
     { company: "Fortnight Studio", role: "Product Designer", dates: "2021 - 2023" },
     { company: "Freelance", role: "Designer", dates: "2020 - 2021" },
