@@ -62,7 +62,7 @@
   letter-spacing: -.005em;
   scroll-margin-top: var(--stage-top);   /* "About" lands at the very top */
 }
-.hero__intro-name { font-weight: 700; margin-bottom: .5em; }
+.hero__intro-name { font-weight: 600; margin-bottom: .5em; }
 /* The header's three links each take a third (five of its 15 columns), and
    Experience and the results line up under the second and third. */
 .hero__work, .hero__data {
@@ -77,7 +77,8 @@
   left: calc(var(--m) + 5 * (var(--col) + var(--g)));
   width: calc(4 * var(--col) + 3 * var(--g));
 }
-.hero__h { font-weight: 700; margin-bottom: .5em; }
+/* titles are semibold: Gill Sans has no 500, so 500 would fall back to regular */
+.hero__h { font-weight: 600; margin-bottom: .5em; }
 .hero__work li { margin-bottom: .35em; }
 .hero__data {
   left: calc(var(--m) + 10 * (var(--col) + var(--g)));
@@ -124,12 +125,12 @@
   .hero__intro, .hero__work, .hero__data {
     position: static;
     width: auto;
-    max-width: 34em;
+    max-width: none;
     font-size: 15px;
   }
   .hero__intro { padding: var(--stage-top) var(--m) 0; scroll-margin-top: 0; }
-  .hero__work { padding: 28px var(--m) 0; }
-  .hero__data { margin: 28px calc(var(--m) + 44px) 0 var(--m); }
+  .hero__work { position: relative; top: auto; left: auto; padding: 28px 44px 0 var(--m); }   /* right: room for the tab */
+  .hero__data { margin: 28px var(--m) 0; }
   .hero__art--first { margin-top: auto; padding-top: 32px; }
 }
 @media (max-width: 760px) {
@@ -283,18 +284,22 @@
   top: 36svh;
   display: grid;
   place-items: center;
-  width: clamp(40px, 3.6vw, 60px);
+  width: clamp(32px, 2.88vw, 48px);
   aspect-ratio: 1;
   background: #eaff00;
   color: #161310;
   transition: width .3s var(--ease);
 }
 .li-tab svg { width: 44%; height: auto; }
-.li-tab:hover, .li-tab:focus-visible { width: clamp(52px, 4.6vw, 76px); }
+.li-tab:hover, .li-tab:focus-visible { width: clamp(42px, 3.7vw, 61px); }
 .li-tab:focus-visible { outline: 2px solid #161310; outline-offset: -4px; }
+/* stacked: the tab sits in the page, level with "Experience", in place of the
+   floating one */
+.li-tab--inline { display: none; }
 @media (max-width: 680px) {
-  /* clear of the text on phones */
-  .li-tab { top: auto; bottom: 18svh; width: 40px; }
+  body:has(.li-tab--inline) > .li-tab { display: none; }
+  .li-tab--inline { display: grid; position: absolute; top: 28px; width: 32px; }
+  .li-tab--inline:hover, .li-tab--inline:focus-visible { width: 42px; }
 }
 
 /* "Work" scrolls the cards to the top of the window, so the lettering is out of

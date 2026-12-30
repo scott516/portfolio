@@ -314,6 +314,7 @@ function renderHome({ cards = false, poster = false, nameArt = null, ratio = 4.7
           <p>${esc(copy.intro).replace("end-to-end", '<span style="white-space:nowrap">end-to-end</span>')}</p>
         </div>
         <div class="hero__work">
+          <a class="li-tab li-tab--inline" href="${site.linkedinUrl}" target="_blank" rel="noopener" aria-label="LinkedIn profile">${linkedinIcon}</a>
           <h2 class="hero__h">Experience</h2>
           <ul>
             ${site.experience.map((e) => `<li>${esc(e.company)}: ${esc(e.role)} (${esc(e.dates)})</li>`).join("\n            ")}
