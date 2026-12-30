@@ -417,7 +417,7 @@
 
 /* pill-shaped email and LinkedIn buttons under the intro: the same line as the
    Highlights dividers, no fill */
-.hero__social { display: flex; gap: 8px; margin-top: 13px; }
+.hero__social { display: flex; gap: 5px; margin-top: 13px; }
 .hero__social a {
   display: grid; place-items: center;
   width: 46px; height: 28px;
@@ -432,7 +432,7 @@
 
 /* button icons the same size as the yellow tab's "in" at every width, with half
    the former space at the sides */
-.hero__social { --i: calc(clamp(32px, 2.88vw, 48px) * .44); }
-.hero__social a { width: calc(var(--i) + 22px); height: max(calc(33.6px - var(--i) * .23), calc(var(--i) * 1.15 + 9.6px)); }
+.hero__social { --i: min(calc(clamp(32px, 2.88vw, 48px) * .44), 14.5px); }   /* capped on big screens */
+.hero__social a { width: calc(var(--i) + 26.5px); height: max(calc(33.6px - var(--i) * .23), calc(var(--i) * 1.15 + 9.6px)); }
 .hero__social svg { width: calc(var(--i) * 1.35); height: calc(var(--i) * 1.35); }   /* envelope: a touch wider than the "in" */
 .hero__social a + a svg { width: var(--i); height: auto; }
