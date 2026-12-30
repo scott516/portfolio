@@ -372,12 +372,21 @@ function renderHome({ cards = false, poster = false, nameArt = null, ratio = 4.7
       </div>
     </section>`}
 
-    <section class="quote" data-spy="about" aria-label="Testimonial">
+    ${poster ? `<section class="quote quote--grid" data-spy="about" aria-label="Testimonials">
+      <figure>
+        <blockquote><p class="statement statement--s" data-lines>“${esc(site.testimonial.quote)}”</p></blockquote>
+        <figcaption>${kv("Kind words from:", esc(site.testimonial.author))}</figcaption>
+      </figure>
+      <figure>
+        <blockquote>${site.testimonialTwo.paras.map((t, k, all) => `<p class="statement statement--s" data-lines>${k === 0 ? "“" : ""}${esc(t)}${k === all.length - 1 ? "”" : ""}</p>`).join("")}</blockquote>
+        <figcaption>${kv("Kind words from:", esc(site.testimonialTwo.author))}</figcaption>
+      </figure>
+    </section>` : `<section class="quote" data-spy="about" aria-label="Testimonial">
       <figure>
         <blockquote><p class="statement statement--s" data-lines>“${esc(site.testimonial.quote)}”</p></blockquote>
         <figcaption>${kv("Kind words from:", esc(site.testimonial.author), "kv--c")}</figcaption>
       </figure>
-    </section>
+    </section>`}
 
     ${poster ? "" : `<section class="contact" id="contact" data-spy="contact" aria-label="Contact">
       <div class="contact__card">

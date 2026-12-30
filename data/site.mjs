@@ -36,6 +36,14 @@ export const site = {
       "ensures we're always concentrating on solving the biggest customer pain points.",
     author: "VP Product, VoucherCodes",
   },
+  // second quote, one string per paragraph (Editorial — Visual only)
+  testimonialTwo: {
+    paras: [
+      "Lucia has gone above and beyond this quarter, playing a pivotal role in two major initiatives, the Rewards Tracker and the launch of Stories on the app. Both projects have involved a huge amount of creative thinking, problem solving, and close collaboration with multiple teams, and Lucia has handled it all with incredible patience, focus, and flair.",
+      "Lucia’s creative direction here has been spot on, helping to bring this new format to life with impact and style. She's an exceptional designer whose passion for her work shines through in everything she does. She’s a constant source of support and positivity, and her contribution this quarter has been invaluable.",
+    ],
+    author: "Design Director, VoucherCodes",
+  },
 };
 
 // Case studies that were merged or renamed: old slug -> current slug. The builds
