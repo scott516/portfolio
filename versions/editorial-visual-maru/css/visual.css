@@ -148,21 +148,24 @@
   --vc-title: clamp(26px, 2.92vw, 64px);
 }
 
-/* the cards start straight under "lucia" (the label above them is visually
-   hidden; the gap is the name's own bottom padding) */
-/* The top of the first row of cards peeks into the first screen, and "lucia"
-   sits over that strip (the name is layered above the cards). */
-:root {
-  --peek: clamp(44px, 8svh, 96px);   /* how much of the cards shows above the fold */
-  --overlap: 12px;                   /* how far "lucia" reaches down over the cards' top
-                                        edge: less than the space above the titles */
-  --name-gap: calc(var(--peek) - var(--overlap));   /* window bottom → bottom of "lucia" */
+/* "lucia" sits on a strip that holds the "Case Studies" label; the cards
+   start below it, at the bottom of the first screen (their own label is
+   visually hidden) */
+:root { --name-gap: calc(var(--fs-ui) * 3.6); }   /* window bottom → bottom of "lucia" */
+.hero__more {
+  position: absolute; z-index: 2;
+  left: var(--m);
+  bottom: calc((var(--name-gap) - 1.16em) / 2);
+  font: 700 var(--fs-ui)/1.16 var(--sans);
+  letter-spacing: -.01em;
+  color: inherit; text-decoration: none;
 }
+.hero__more span { font-size: .75em; margin-right: .35em; }
 .work--cards {
   display: block;
   min-height: 0;
   padding-top: 0;
-  margin-top: calc(-1 * var(--peek));
+  margin-top: 0;
   scroll-margin-top: calc(var(--top) + 2.6em);   /* the "Work" link lands the cards under the nav */
 }
 

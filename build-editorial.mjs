@@ -347,6 +347,7 @@ function renderHome({ cards = false, poster = false, nameArt = null, ratio = 4.7
           </ul>
         </div>
         <div class="hero__art hero__art--first" aria-hidden="true">${nameArt.first}</div>
+        <a class="hero__more" href="#work"><span aria-hidden="true">▼</span> Case Studies</a>
       </div>`
         : `${tile(heroSlides, { cls: "hero__tile", cycle: true })}
       <h1 class="hero__name">${esc(site.name)}</h1>`}
