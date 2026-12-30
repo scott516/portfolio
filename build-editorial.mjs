@@ -210,7 +210,23 @@ function header(page, cards = false) {
 }
 
 /* ------------------------------------------------------------- footer */
-function footer() {
+// art: the lettered "lucia" of an Editorial — Visual version. With it the footer
+// shows the lettering and three columns that line up under the three nav links.
+function footer(art = null) {
+  if (art) {
+    const li = site.linkedinUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/?$/, "/");
+    return `<footer class="ft ft--art">
+    <div class="ft__art" aria-hidden="true">${art}</div>
+    <div class="ft__row">
+      ${kv("Copyright:", `All Rights Reserved ©<span data-year>2026</span>`)}
+      <div class="kv"><span class="kv__k">Fast Travel:</span><a class="kv__v" href="#top" data-top>Go Back to Top</a></div>
+      <div class="kv ft__contact">
+        <p><span class="kv__k">Email:</span> <a class="kv__v" href="mailto:${site.email}">${esc(site.email)}</a></p>
+        <p><span class="kv__k">LinkedIn:</span> <a class="kv__v" href="${site.linkedinUrl}" target="_blank" rel="noopener">${esc(li)}</a></p>
+      </div>
+    </div>
+  </footer>`;
+  }
   return `<footer class="ft">
     <p class="ft__name" aria-hidden="true">${esc(site.name)}</p>
     <div class="ft__row">
@@ -363,7 +379,7 @@ function renderHome({ cards = false, poster = false, nameArt = null, ratio = 4.7
       </figure>
     </section>
 
-    <section class="contact" id="contact" data-spy="contact" aria-label="Contact">
+    ${poster ? "" : `<section class="contact" id="contact" data-spy="contact" aria-label="Contact">
       <div class="contact__card">
         <p class="contact__p">${esc(copy.contact)}</p>
         <img class="contact__mark" src="assets/mark.png" width="192" height="192" alt="">
@@ -372,10 +388,10 @@ function renderHome({ cards = false, poster = false, nameArt = null, ratio = 4.7
           <li>${roll(site.linkedinUrl, liLabel, true)}</li>
         </ul>
       </div>
-    </section>
+    </section>`}
   </main>
 
-  ${footer()}
+  ${footer(nameArt?.first)}
 
   <script src="js/editorial.js${bust("js/editorial.js")}" defer></script>
 </body>
@@ -417,7 +433,7 @@ function renderSection(sec, i) {
     </section>`;
 }
 
-function renderCase(cs, list, { cards = false } = {}) {
+function renderCase(cs, list, { cards = false, nameArt = null } = {}) {
   const i = list.indexOf(cs);
   const total = list.length;
   const prev = list[i - 1];
@@ -482,7 +498,7 @@ function renderCase(cs, list, { cards = false } = {}) {
     </section>
   </main>
 
-  ${footer()}
+  ${footer(nameArt?.first)}
 
   <script src="../js/editorial.js${bust("js/editorial.js")}" defer></script>
 </body>
@@ -527,7 +543,7 @@ export async function buildEditorial() {
     for (const cs of caseStudies) {
       // a case study that isn't featured still has a page, paged after the featured ones
       const list = !v.cards ? caseStudies : picked.includes(cs) ? picked : [...picked, cs];
-      await writeFile(join(out, "work", `${cs.slug}.html`), renderCase(cs, list, { cards: v.cards }), "utf8");
+      await writeFile(join(out, "work", `${cs.slug}.html`), renderCase(cs, list, { cards: v.cards, nameArt }), "utf8");
     }
     for (const [from, to] of Object.entries(redirects)) {
       const target = caseStudies.find((c) => c.slug === to);

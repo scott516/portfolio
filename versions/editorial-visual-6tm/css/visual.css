@@ -331,3 +331,23 @@
   .hero__data .hero__num { grid-column: 1 / -1; }
   .hero__data .ico { align-self: end; }
 }
+
+/* footer: the blue lettering, then three columns under the three nav links */
+.ft--art { display: flex; flex-direction: column; height: auto; min-height: 100svh; }
+.ft--art .ft__art { margin: auto 0; padding: 96px var(--m) 48px; color: #171bdd; line-height: 0; }
+.ft--art .ft__art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ft--art .ft__row {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--cg, var(--g));
+  align-items: start;
+  margin: 0 var(--m) var(--m);
+}
+.ft--art .ft__row > :nth-child(n) { grid-column: auto; }
+.ft__contact { overflow-wrap: anywhere; }
+@media (max-width: 680px) {
+  .ft--art .ft__row { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+}
+/* "Email: …" and "LinkedIn: …" each on one line */
+.ft__contact .kv__k, .ft__contact .kv__v { display: inline; }
