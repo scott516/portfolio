@@ -68,9 +68,7 @@ async function main() {
       .replace(/((?:href|src)=")((?:css|js|assets|fonts)\/)/g, "$1original/$2");
     await writeFile(join(OUT, "versions.html"), gallery, "utf8");
     await cp(join(ROOT, DESIGNS[homepage]), OUT, { recursive: true });
-    // downloads linked from the site (the CV), served at its root
-await cp(join(ROOT, "files"), OUT, { recursive: true });
-console.log(`Published: ${homepage} at /, original at /original/, versions at /versions/.`);
+    console.log(`Published: ${homepage} at /, original at /original/, versions at /versions/.`);
   }
 }
 

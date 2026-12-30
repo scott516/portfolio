@@ -13,8 +13,7 @@ export const site = {
   email: "luciaparkscott@gmail.com",
   linkedinLabel: "linkedin.com/in/luciaparkscott",
   linkedinUrl: "https://www.linkedin.com/in/luciaparkscott",
-  // the public copy of the CV (no phone number), from files/
-  resumeUrl: "https://scott516.github.io/portfolio/Lucia-Scott-CV.docx",
+  resumeUrl: "#resume",
   intro: "Product design that ships real, measurable impact — across native mobile and web.",
   stats: [
     { value: "+117%", slug: "app-onboarding", label: "YoY lift in push notification opt-ins through onboarding" },

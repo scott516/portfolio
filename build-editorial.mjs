@@ -185,16 +185,15 @@ function header(page, cards = false) {
     { key: "contact", label: "Contact", href: `${home}#contact` },
   ];
   const active = page === "home" ? "index" : "work";
-  // Editorial — Visual: About (the top of the page), Work, and Resume, the CV
-  // Word document (site.resumeUrl), opened in a new tab.
+  // Editorial — Visual: About (the top of the page), Work, and a button that
+  // copies the email address. Without JavaScript it opens a new email.
   if (cards) links.splice(0, links.length,
     { key: "index", label: "About", href: `${home}#top` },
     { key: "work", label: "Work", href: `${home}#work` },
-    { key: "resume", label: "Resume", href: site.resumeUrl, external: true });
+    { key: "copy", label: "Copy email", href: `mailto:${site.email}`, copy: site.email });
   // One link per header column, spread across the full width of the page.
   const navLinks = links
     .map((l) => {
-      if (l.external) return `<a class="hd__link" href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`;
       const on = l.key === active;
       if (l.copy) return `<a class="hd__link hd__link--copy" href="${l.href}" data-copy="${l.copy}" aria-live="polite">${l.label}</a>`;
       return `<a class="hd__link${on ? " is-on" : ""}" href="${l.href}" data-spy-link="${l.key}"${on ? ' aria-current="page"' : ""}>${l.label}</a>`;
