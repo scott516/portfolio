@@ -49,7 +49,7 @@
   justify-content: flex-end;
   /* how tall "lucia" is at full width (--r1 = its width ÷ height, set by the build) */
   --word-h: calc((100vw - 2 * var(--m)) / var(--r1, 4.7));
-  --stage-top: calc(var(--top) + 4.05em);  /* clear the header nav, with room to breathe */
+  --stage-top: calc(var(--top) + 4.55em);  /* clear the header nav, with room to breathe */
 }
 /* The intro is the first of the three columns, under "About". */
 .hero__intro {
