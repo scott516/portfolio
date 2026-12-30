@@ -411,3 +411,6 @@
 /* the LinkedIn tab leaves once the quotes have scrolled past it */
 .li-tab { transition: width .3s var(--ease), opacity .3s, visibility .3s; }
 .li-tab.is-gone { opacity: 0; visibility: hidden; }
+
+/* the labels "Kind words from:", "Email:" and "LinkedIn:" are semibold */
+.quote--grid .kv__k, .ft__contact .kv__k { font-weight: 600; }
