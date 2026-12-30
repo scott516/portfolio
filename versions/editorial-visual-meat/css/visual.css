@@ -357,7 +357,7 @@
 .quote--grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--cg, var(--g)); row-gap: 12vh; padding-top: 14vh; padding-bottom: 16vh; }
 .quote--grid figure:nth-of-type(1) { grid-column: 1 / 3; }
 .quote--grid figure:nth-of-type(2) { grid-column: 2 / 4; }
-.quote--grid .statement { max-width: none; margin: 0; text-align: left; font-size: clamp(22px, 2.25vw, 40px); line-height: 1.18; letter-spacing: -.025em; }
+.quote--grid .statement { max-width: none; margin: 0; text-align: left; font-size: clamp(22px, 3.2vw, 32px); line-height: 1.18; letter-spacing: -.025em; }
 .quote--grid .statement + .statement { margin-top: .8em; }
 .quote--grid figcaption { margin-top: 28px; }
 @media (min-width: 681px) {
@@ -394,3 +394,17 @@
   .ft--art { --tab: 32px; min-height: 0; }   /* no tall blank above the lettering on phones */
   .ft--art .ft__row > .ft__contact { grid-column: auto; }
 }
+
+/* home: the space between the quotes and the lettering, two thirds of what it
+   was (16svh under the quotes plus whatever a full-screen footer left above) */
+.home .quote--grid { padding-bottom: 0; }
+.home .ft--art { min-height: 0; }
+.home .ft--art .ft__art {
+  padding-top: calc(max(16svh + 96px, 116svh - (100vw - 2 * var(--m)) / var(--r) - 73px) * 2 / 3);
+}
+@media (max-width: 680px) {
+  .home .ft--art .ft__art { padding-top: calc((16svh + 96px) * 2 / 3); }
+}
+/* the LinkedIn tab leaves once the quotes have scrolled past it */
+.li-tab { transition: width .3s var(--ease), opacity .3s, visibility .3s; }
+.li-tab.is-gone { opacity: 0; visibility: hidden; }

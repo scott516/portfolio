@@ -215,7 +215,8 @@ function header(page, cards = false) {
 function footer(art = null) {
   if (art) {
     const li = site.linkedinUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/?$/, "/");
-    return `<footer class="ft ft--art">
+    const [, , w, h] = art.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
+    return `<footer class="ft ft--art" style="--r: ${+(w / h).toFixed(4)}">
     <div class="ft__art" aria-hidden="true">${art}</div>
     <div class="ft__row">
       <div class="kv ft__legal">

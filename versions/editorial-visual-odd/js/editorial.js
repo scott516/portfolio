@@ -189,4 +189,16 @@
   });
   var y = document.querySelector("[data-year]");
   if (y) y.textContent = String(new Date().getFullYear());
+
+  /* -------- the floating LinkedIn tab goes once it passes the end of the quotes */
+  var liTab = document.querySelector("body > .li-tab");
+  var lastQuote = $$(".quote--grid figure").pop();
+  if (liTab && lastQuote) {
+    var checkTab = function () {
+      liTab.classList.toggle("is-gone", lastQuote.getBoundingClientRect().bottom < liTab.getBoundingClientRect().top);
+    };
+    window.addEventListener("scroll", checkTab, { passive: true });
+    window.addEventListener("resize", checkTab);
+    checkTab();
+  }
 })();
