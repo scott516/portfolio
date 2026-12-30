@@ -218,8 +218,11 @@ function footer(art = null) {
     return `<footer class="ft ft--art">
     <div class="ft__art" aria-hidden="true">${art}</div>
     <div class="ft__row">
-      ${kv("Copyright:", `All Rights Reserved ©<span data-year>2026</span>`)}
-      <div class="kv"><span class="kv__k">Fast Travel:</span><a class="kv__v" href="#top" data-top>Go Back to Top</a></div>
+      <div class="kv ft__legal">
+        <a class="ft__top" href="#top" data-top aria-label="Go back to top"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21V4M4.5 11.5 12 4l7.5 7.5"/></svg></a>
+        <span class="kv__v">All Rights Reserved</span>
+        <span class="kv__v">${esc(site.name)} ©<span data-year>2026</span></span>
+      </div>
       <div class="kv ft__contact">
         <p><span class="kv__k">Email:</span> <a class="kv__v" href="mailto:${site.email}">${esc(site.email)}</a></p>
         <p><span class="kv__k">LinkedIn:</span> <a class="kv__v" href="${site.linkedinUrl}" target="_blank" rel="noopener">${esc(li)}</a></p>

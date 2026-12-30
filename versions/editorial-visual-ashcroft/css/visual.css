@@ -334,7 +334,7 @@
 
 /* footer: the blue lettering, then three columns under the three nav links */
 .ft--art { display: flex; flex-direction: column; height: auto; min-height: 100svh; }
-.ft--art .ft__art { margin: auto 0; padding: 96px var(--m) 48px; color: #171bdd; line-height: 0; }
+.ft--art .ft__art { margin: auto 0 0; padding: 96px var(--m) 24px;   /* sits just above the columns */ color: #171bdd; line-height: 0; }
 .ft--art .ft__art svg { display: block; width: 100%; height: auto; overflow: visible; }
 .ft--art .ft__row {
   position: static;
@@ -367,4 +367,30 @@
 @media (max-width: 680px) {
   .quote--grid { grid-template-columns: minmax(0, 1fr); row-gap: 56px; }
   .quote--grid figure:nth-of-type(n) { grid-column: auto; }
+}
+/* "back to top": a yellow tab on the left edge, the LinkedIn tab's twin,
+   level with the rights lines, which step right to clear it */
+.ft--art { --tab: clamp(32px, 2.88vw, 48px); }
+.ft__legal { position: relative; padding-left: calc(var(--tab) - var(--m) + 12px); }
+.ft__top {
+  position: absolute;
+  left: calc(-1 * var(--m));
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: var(--tab);
+  aspect-ratio: 1;
+  background: #eaff00;
+  color: #161310;
+  transition: width .3s var(--ease);
+}
+.ft__top svg { width: 44%; height: auto; }
+.ft__top:hover, .ft__top:focus-visible { width: calc(var(--tab) * 1.28); }
+.ft__top:focus-visible { outline: 2px solid #161310; outline-offset: -4px; }
+/* contact details stay under "Copy email" now the middle column is empty */
+.ft--art .ft__row > .ft__contact { grid-column: 3; }
+@media (max-width: 680px) {
+  .ft--art { --tab: 32px; min-height: 0; }   /* no tall blank above the lettering on phones */
+  .ft--art .ft__row > .ft__contact { grid-column: auto; }
 }
