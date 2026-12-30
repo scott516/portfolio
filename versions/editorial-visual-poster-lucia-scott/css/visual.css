@@ -307,3 +307,27 @@
 .work--cards { scroll-margin-top: 0; }
 .vc__t { padding-top: calc(var(--vc-pad) * 1.2 + 20px); }
 .vc__go { top: calc(var(--vc-pad) * 1.2 + var(--vc-in) + 20px); }
+
+/* Side-by-side columns (30 Dec): three equal columns with a quarter of the
+   former gap between them, running from the left margin to an equal right one.
+   The nav links sit on the same columns. */
+@media (min-width: 681px) {
+  :root {
+    --cg: calc(((100vw - 2 * var(--m) - 14 * var(--g)) / 15 + 2 * var(--g)) / 4);
+    --third: calc((100vw - 2 * var(--m) - 2 * var(--cg)) / 3);
+  }
+  .hd__nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--cg); }
+  .hd__nav .hd__link:nth-child(n) { grid-column: auto; }
+  .hero__intro { width: var(--third); }
+  .hero__work { left: calc(var(--m) + var(--third) + var(--cg)); width: var(--third); }
+  .hero__data { left: calc(var(--m) + 2 * (var(--third) + var(--cg))); right: var(--m); }
+  /* the highlights now reach the right margin, so keep the tab below them */
+  .li-tab { top: max(36svh, 320px); }
+}
+
+/* narrow columns: each figure sits above its description rather than beside it */
+@media (min-width: 681px) and (max-width: 1000px) {
+  .hero__data a { grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; padding: .4em 0; }
+  .hero__data .hero__num { grid-column: 1 / -1; }
+  .hero__data .ico { align-self: end; }
+}
