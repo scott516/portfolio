@@ -444,3 +444,6 @@
   :root { --fs-ui: 14px; --fs-body: 14px; --fs-cap: 14px; }
   .hero__intro, .hero__work, .hero__data { font-size: var(--fs-ui); }
 }
+
+/* intro buttons: solid fluorescent yellow (the old tab's colour), no stroke */
+.hero__social a { border: 0; background: #eaff00; color: #161310; }
